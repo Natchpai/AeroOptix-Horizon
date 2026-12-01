@@ -1,10 +1,15 @@
 {
   "board": {
-    "active_layer": 2,
+    "active_layer": 0,
     "active_layer_preset": "",
     "auto_track_width": false,
-    "hidden_netclasses": [],
-    "hidden_nets": [],
+    "hidden_netclasses": [
+      "+3V3"
+    ],
+    "hidden_nets": [
+      "+3V3",
+      "/Top/Power Supplies/3V3_SW"
+    ],
     "high_contrast_mode": 1,
     "net_color_mode": 2,
     "opacity": {
@@ -13,7 +18,7 @@
       "shapes": 1.0,
       "tracks": 1.0,
       "vias": 1.0,
-      "zones": 0.550000011920929
+      "zones": 0.8999999761581421
     },
     "prototype_zone_fills": false,
     "selection_filter": {
@@ -33,6 +38,7 @@
       "vias",
       "footprint_text",
       "footprint_anchors",
+      "ratsnest",
       "grid",
       "footprints_front",
       "footprints_back",
@@ -50,7 +56,7 @@
       "conflict_shadows",
       "shapes"
     ],
-    "visible_layers": "ffffffff_ffffffff_fffffff5_fffffaff",
+    "visible_layers": "ffffffff_ffffffff_fffffff5_fffffaef",
     "zone_display_mode": 0
   },
   "git": {
