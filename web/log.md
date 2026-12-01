@@ -526,3 +526,17 @@ One entry per change: what changed, why, and which files were edited.
     views inside the drawing's viewBox (rotated labels too). It fails on
     the build before this fix with PB2 and PA8 and passes after.
   - Checks: `npm run build` and `npm run test:ui` pass (`UI_BROWSER=`).
+
+## 2026-12-01 T1: spare outputs removed from the System view
+
+- What: the "Spare outputs × 3" block and its H743 `TIM4 / TIM1` link are
+  gone from the System view. The two blocks left in the On-board I/O zone
+  (microSD and LEDs) stay 228 px apart, centred on the H743 top.
+- Why: spec DEC-116 (rev 0.96) removed the spare outputs; IF-017 to IF-019
+  are now Removed rows, so `npm run check` failed on the `b-spare` pin
+  selector.
+- Files:
+  - `src/data/topology.ts`: `p-spare` block and `b-spare` link removed.
+  - `src/data/places.ts`: `p-spare` place and zone entry removed; `j-sd`
+    and `leds` moved to x 546 and 774.
+  - Checks: `npm run check` and `npm run build` pass.

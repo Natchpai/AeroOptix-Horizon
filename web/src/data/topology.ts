@@ -724,15 +724,6 @@ export const boardBlocks: Block[] = [
     note: 'CN801, Samtec TSW-104-08-F-T-RA (4 positions, 3 rows, right angle): row a `GND`, row b `+VSERVO1`, row c signal (DEC-106, DEC-110). `+VSERVO1` is sensed on F100 PA4 through a 3:1 divider (IF-050, DEC-113); that line is not drawn, because CN801 faces the H743 (see the Pinout).',
   },
   {
-    id: 'p-spare',
-    level: 'board',
-    kind: 'io',
-    label: 'Spare outputs × 3',
-    sub: 'Pads only',
-    refs: [...range('IF', 17, 19), 'DEC-069', 'DEC-076'],
-    note: 'Pads CN707 to CN709 (SPARE1 to SPARE3) and CN710 (GND), 2.0 mm SMD, each output with 22 Ω and a 100 kΩ pull-down (DEC-069, DEC-073, DEC-076).',
-  },
-  {
     id: 'buzzer',
     level: 'board',
     kind: 'io',
@@ -941,16 +932,6 @@ export const boardLinks: Link[] = [
     label: 'TIM5 × 4',
     refs: [...range('IF', 34, 37), 'DEC-051'],
     pins: [{ mcu: 'h743', refs: range('IF', 34, 37) }],
-  },
-  {
-    id: 'b-spare',
-    level: 'board',
-    from: 'h743',
-    to: 'p-spare',
-    bus: 'pwm',
-    label: 'TIM4 / TIM1',
-    refs: range('IF', 17, 19),
-    pins: [{ mcu: 'h743', refs: range('IF', 17, 19) }],
   },
   {
     id: 'b-buzzer',
