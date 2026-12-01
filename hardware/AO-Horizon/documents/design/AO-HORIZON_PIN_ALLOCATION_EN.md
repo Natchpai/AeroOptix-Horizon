@@ -1,9 +1,9 @@
 # AeroOptix-Horizon: MCU Pin Allocation
 
-**Revision:** 0.33
-**Updated:** 2026-11-28
+**Revision:** 0.34
+**Updated:** 2026-12-01
 **Status:** `ALLOCATED`, not `VERIFIED`: signed off by the human owner on 2026-11-21 (section 6; checklist P1 closed). The software team's answers (pinmap review 0.2 and 0.3, decisions file) are applied. The IO MCU is the STM32F100C8T6B (DEC-002). Partly drawn in the schematic (spec 4.2 "Schematic state"); the drawn labels match this allocation (F-19). HSE from CMOS oscillators (DEC-044, DEC-045). Actuator outputs per DEC-050 and DEC-051 (F100 MAIN 1 to 8, H743 AUX 1 to 4); no pin changed. Since 2026-11-24, F100 PA5 is the second servo rail sense (DEC-110, DEC-113), and the `mcu-io` resistors are re-annotated (spec 4.2 F100 row). DMA and interrupt priority checks are firmware work (P2-005); timer clocks are part of the pin review (P1-001). Not a verification record.
-**Requirement refs:** IF-010 to IF-024, IF-030 to IF-037, IF-040 to IF-051, SEN-001 to SEN-003, DEC-002, DEC-014 to DEC-018, DEC-043 to DEC-047, DEC-050, DEC-051, DEC-053, DEC-054, DEC-056, DEC-057, DEC-060, DEC-068, DEC-069, DEC-079, DEC-115. Checklist tasks: P1-001 (partial), P1-003 (partial).
+**Requirement refs:** IF-010 to IF-024, IF-030 to IF-037, IF-040 to IF-051, SEN-001 to SEN-003, DEC-002, DEC-014 to DEC-018, DEC-043 to DEC-047, DEC-050, DEC-051, DEC-053, DEC-054, DEC-056, DEC-057, DEC-060, DEC-068, DEC-069, DEC-079, DEC-115, DEC-116. Checklist tasks: P1-001 (partial), P1-003 (partial).
 **Decision owner:** Hardware
 
 Single record for the STM32H743VIT6 (LQFP100) and STM32F100C8T6B (LQFP48) pin allocation.
@@ -46,9 +46,9 @@ Script inputs and outputs are not kept in the repo.
 | AUX 2, tilt servo | IF-034, IF-035, IF-036, IF-037 | TIM5_CH2 (AF2) | PA1 | 23 | not checked |
 | AUX 3, tilt servo | IF-034, IF-035, IF-036, IF-037 | TIM5_CH3 (AF2) | PA2 | 24 | not checked |
 | AUX 4, tilt servo | IF-034, IF-035, IF-036, IF-037 | TIM5_CH4 (AF2) | PA3 | 25 | not checked |
-| Spare output 1 | IF-017 | TIM1_CH1 | PE9 | 39 | match |
-| Spare output 2 | IF-018 | TIM4_CH3 | PD14 | 61 | match |
-| Spare output 3 | IF-019 | TIM4_CH4 | PD15 | 62 | match |
+| Spare output 1: removed, PE9 unused (spec DEC-116, 2026-12-01) | IF-017 | - | PE9 | 39 | - |
+| Spare output 2: removed, PD14 unused (spec DEC-116, 2026-12-01) | IF-018 | - | PD14 | 61 | - |
+| Spare output 3: removed, PD15 unused (spec DEC-116, 2026-12-01) | IF-019 | - | PD15 | 62 | - |
 | USB FS | IF-022 | OTG_FS_DM | PA11 | 70 | match |
 | USB FS | IF-022 | OTG_FS_DP | PA12 | 71 | match |
 | USB VBUS sense | IF-022 | OTG_FS_VBUS | PA9 | 68 | match |
@@ -94,7 +94,7 @@ Design choices behind the table (`ASSUMED`, for review):
 - TIM5 (PA0 to PA3) drives the 4 tilt servos as AUX 1 to 4 (spec DEC-050, DEC-051); the team sets which tilt servo is on which AUX output in PX4. No DShot. Before DEC-050 TIM5 drove the motors with bidirectional DShot (team, S3).
 - microSD on SDMMC1, because the `px4/fmu-v6c` SDMMC2 pins clash with GPS1 RX and Telemetry 2 (F-14).
 - Buzzer on TIM3_CH3, PB0, same as `px4/fmu-v6c` (decisions file H2). No board buzzer: PB0 drives the GPS module buzzer on GPS1 through Q701 (spec DEC-068). No pin changed.
-- Spare outputs PE9, PD14, PD15 go to one row of 4 pads (SPARE1 to SPARE3, GND), each with 22 Ω series and the PWM pull-down (spec DEC-069). The 22 Ω and 100 kΩ pull-downs are drawn (2026-11-20, R716 to R721; 100 kΩ decided, spec DEC-073), and the pads CN707 to CN710 in the 12:36 save (pad footprint open, spec OPEN-039). No pin changed.
+- Spare outputs removed (spec DEC-116, 2026-12-01; human owner: "Not needed"): the pads and resistors are gone and PE9, PD14 and PD15 have no-connect flags in the saved schematic (commit `9192fe9`, `VERIFIED`). Like PC0 and PC1 (DEC-107), they are not added to the free I/O list below.
 - TIM4 on PD14/PD15 rather than PB8/PB9, which leaves PB8/PB9 for I2C1.
 - USB device only: PA10 (OTG_FS_ID) is not used (team, Q19).
 - PA15, PB3 and PB4 (JTAG-only pins) are left free, since only SWD is used.

@@ -9,7 +9,7 @@
 > **Baseline:** `NOT_ESTABLISHED`
 > **KiCad:** `10.0.8`
 
-> **Draft specification (rev 0.95, 2026-11-28): NOT FOR FABRICATION.** Everything below is a design target from the specification, not a verified result. Values not yet decided are shown as `TBD`.
+> **Draft specification (rev 0.96, 2026-12-01): NOT FOR FABRICATION.** Everything below is a design target from the specification, not a verified result. Values not yet decided are shown as `TBD`.
 
 ## Overview
 
@@ -22,7 +22,7 @@ The team website, [natchpai.github.io/AeroOptix-Horizon](https://natchpai.github
 ## Key Features
 
 - STM32H743VIT6 flight MCU and STM32F100C8T6B px4io MCU, linked over USART at 1.5 Mb/s
-- 4 ESC outputs (MAIN 1 to 4) and 4 control-surface outputs (MAIN 5 to 8) on the F100, 4 tilt servo outputs (AUX 1 to 4) on the H743; 8 servo headers on an on-board 6 V rail, 3 spare outputs
+- 4 ESC outputs (MAIN 1 to 4) and 4 control-surface outputs (MAIN 5 to 8) on the F100, 4 tilt servo outputs (AUX 1 to 4) on the H743; 8 servo headers on an on-board 6 V rail
 - 2× ICM-45686 IMU on SPI; ICP-20100 and BMP581 barometers and IST8310 magnetometer on I2C
 - 5 V input through a TPS2121 power mux (power module or USB), 3.3 V buck, separate LDO for the sensor VDD pins
 - USB FS, microSD, debug access to both MCUs, BOOT0 push button on the H743
@@ -34,14 +34,14 @@ The team website, [natchpai.github.io/AeroOptix-Horizon](https://natchpai.github
 | Main MCU | STM32H743VIT6 (DEC-001) |
 | IO MCU | STM32F100C8T6B (px4io, DEC-002) |
 | Clocks | H743 16 MHz, F100 24 MHz, both from CMOS oscillators (DEC-017, DEC-044) |
-| Outputs | F100 MAIN 1 to 4: 4 ESCs (PWM, 1000 to 2000 µs); F100 MAIN 5 to 8: 4 control surfaces (50 Hz PWM); H743 AUX 1 to 4: 4 tilt servos; 3 spare (H743) (DEC-050, DEC-051, FUN-002, FUN-003, IF-017 to IF-019) |
+| Outputs | F100 MAIN 1 to 4: 4 ESCs (PWM, 1000 to 2000 µs); F100 MAIN 5 to 8: 4 control surfaces (50 Hz PWM); H743 AUX 1 to 4: 4 tilt servos; no spare outputs (DEC-050, DEC-051, DEC-116, FUN-002, FUN-003) |
 | Sensors | 2× ICM-45686, ICP-20100 + BMP581 (BMP384 fallback), IST8310 (DEC-008, DEC-010, DEC-011) |
 | Board input | 5 V, 4.5 to 5.5 V, 2 A source; power mux limit 1.5 A; overvoltage cut-off 5.5 to 6.2 V (PWR-010, DEC-029, DEC-030, DEC-036, DEC-055) |
 | 3.3 V rails | `+3V3` buck, design current about 0.6 A (DEC-012, DEC-040); `+3V3A` LDO for the sensor VDD pins; sensor VDDIO on `+3V3` (DEC-043, DEC-027) |
 | Servo supply | Two rails, `+VSERVO1` (4 tilt servos) and `+VSERVO2` (4 surface servos), 6 to 8.4 V each; the DS3235 above its 7.4 V rating is accepted (PWR-011, DEC-110, DEC-113). One UBEC per rail (DEC-114), each through a 1x3 header, CN804 and CN805; XT30 removed (DEC-111). Stall at 6 V about 8.4 A and 4.8 A per rail, `ESTIMATED`; one header pin per rail, rating not checked, accepted (DEC-113). Bulk 112 µF nominal per rail (DEC-097, DEC-109); SMF8.5A TVS per rail (DEC-112); copper and GND join set at layout (OPEN-021) |
 | Board outline | Under 80 mm each side; exact outline `TBD` (MEC-001, OPEN-009) |
 | Mounting | M3, 3.2 mm holes, soft mount; pattern `TBD` (MEC-002, OPEN-009) |
-| Layers / stackup | Drawn, not decided: 4 copper layers, about 1.6 mm, 0.1 mm track and clearance (PCB-001 to PCB-005, OPEN-040) |
+| Layers / stackup | 6 copper layers (PCB-001, DEC-117). Drawn, not decided: about 1.56 mm, 0.127 mm track and clearance (PCB-002 to PCB-005, OPEN-040) |
 | Temperature | Parts rated −40 to +85 °C (ENV-001, DEC-020) |
 
 *Specifications describe design targets unless explicitly identified as measured or verified results.*
@@ -96,8 +96,8 @@ State of the saved KiCad files (2026-11-21 11:12 save, commit `3c111fc`). Sheets
 | MCU sheets | In capture; one shared reset with one button decided; B901 PTS815SJM250SMTRLFS checked against LCSC C2689510, reset bench check open (DEC-046, OPEN-026); BOOT0 push button B902 to `+3V3` with R202 10 kΩ to `GND`, and F100 PB2 (BOOT1) without a resistor (DEC-095); separate NRST nets for each MCU behind D201 and D301, joined at B901 (DEC-074); board LEDs driven straight from the pins, active low, 220 Ω (DEC-067); F100 px4io LEDs (blue, red, green) and 10 kΩ pull-ups on PA10 and PB11 (DEC-079); the six LEDs are now two RGB LEDs, D901 (H743) and D902 (F100) (DEC-115); microSD 10 kΩ pull-ups on CMD and DAT0 to DAT3, no card detect (DEC-078), 100 nF and 2.2 µF at the card supply (DEC-081); oscillator parts decided and their data meets both MCU HSE bypass limits (DEC-048, CMP-010); LCSC codes match the part numbers (CMP-010); U302 clock margins accepted (DEC-089); VREF+ tied to VDDA with 2.2 µF (DEC-049, DEC-063); F100 VDDA 22 Ω with 2.2 µF and 100 nF (DEC-101); no ESD on microSD (DEC-104); stub labels on unused pins kept (DEC-105); all allocated pins labelled with DEC-052 net names and every sheet pin matching its label; the INFO names accepted as drawn (OPEN-032 closed); resistors renumbered without gaps (spec rev 0.75); servo-rail divider on `conn-actuator` decided (DEC-066); H743 battery ADC inputs removed, battery data comes from the PM02D only (DEC-107). |
 | Sensor sheets | In capture with all five sensors; IST8310 at 0x0C as strapped (DEC-047, closes OPEN-027). ICM-45686 RESV pin 7 not connected (DEC-082); BMP581 INT through 10 kΩ to `GND`, ICP-20100 INT not connected (DEC-083); ICP-20100 power-up order accepted, bench check (DEC-085). I2C2 pull-ups R501 and R502 2 kΩ, bus at 400 kHz (DEC-094, DEC-100); U503 placed as far as possible from the power parts (DEC-096). Address straps are direct ties, no strap resistors: AD0 and SDO through net ties NT501 and NT502 to `GND`, CAD0 and CAD1 to `GND`, BMP581 CSB to `+3V3`; addresses 0x63, 0x46, 0x0C (DEC-099). One 100 nF per sensor supply pin, ICM-45686 pins 7 and 9 not connected (DEC-103); IST8310 VPP floating (DEC-102). |
 | USB and debug sheet | In capture; MFR, MFR.P/N and LCSC on every BOM part (OPEN-010 closed); CN602 (H743) JST-SH 6-pin in the Pixhawk Debug Mini order, no NRST, reset by B901 (DEC-065); F100 debug on test pads TP601 to TP606, with TP605 on `RESET_B` (DEC-075); USB-C CC resistors 5.1 kΩ; USB nets checked and no `VBUS` back-feed through U101 (P1-006); VBUS sense on PA9 through a 5.1 kΩ / 10 kΩ divider, so PA9 stays under 4 V when the MCU is unpowered (DEC-080); USB ESD is the ST USBLC6-2SC6, LCSC C7519 (DEC-084); the `VBUS` `PWR_FLAG` stays on the power sheet (DEC-105). |
-| External connectors | Drawn, not decided (spec 4.2): `conn-peripherals` (TELEM 1 and 2, I2C4, rangefinder, GPS1) linked to the MCU sheets by sheet pins; `conn-actuator` with MAIN 1 to 4 ESC headers (no + pin), AUX 1 to 4 on `+VSERVO1` and MAIN 5 to 8 on `+VSERVO2`, a 1x3 UBEC header per rail (CN804, CN805), bulk capacitors, a TVS and a sense divider per rail (DEC-110 to DEC-113). Decided 2026-11-19: C803 (C801 since the 2026-11-22 10:23 save) 68 µF 16 V tantalum (DEC-058) and D807 SMF7.5A unidirectional TVS (DEC-059; SMF8.5A with D808 since DEC-112). RC IN drawn (2026-11-19 15:25 save): SP3031-01ETG ESD (D708 since the 23:17 save; DEC-071), R715 22 Ω (R714 before the 16:03 save) and the U303 SN74LVC1G34DCKR buffer to F100 PA8 (DEC-056, DEC-057); CN706 is a 1x3 2.54 mm header since the 2026-11-20 save, with pin 1 PPM, 2 `+5V`, 3 `GND`, kept as drawn (DEC-098, amends DEC-072). 100 kΩ pull-downs on all 15 PWM lines (DEC-073). Spare outputs: 22 Ω series, pull-downs and pads CN707 to CN710 drawn (DEC-069, DEC-076). Second 68 µF T495 on `+6V` (DEC-097; C802 since the 10:23 save). 4 × 22 µF 25 V X7R 1210 (C803 to C806) add low-ESR bulk, 224 µF nominal (DEC-109); the servo-rail 100 nF is C809. Connector pinouts match DS-009; CN704 silkscreen left (OPEN-023). |
-| PCB | Updated from the schematic by the human owner (2026-11-21, commit `eec3593`, adds D105 and D106; 2026-11-22 09:23 save: Description fields and BOM exclusion on the test pads, solder pads and net ties); not yet updated from the 2026-11-22 10:23 schematic (C801 to C806 and C809, P3-013) or the 2026-11-24 servo rail split (P3-014). First import 2026-11-20 (commit `a70e6cc`, 9 placed inside the working area then); no routing. 4-layer stackup and board rules drawn, not decided (OPEN-040). The 80 × 80 mm `Edge.Cuts` rectangle is a working area, not the board outline (OPEN-009). |
+| External connectors | Drawn, not decided (spec 4.2): `conn-peripherals` (TELEM 1 and 2, I2C4, rangefinder, GPS1) linked to the MCU sheets by sheet pins; `conn-actuator` with MAIN 1 to 4 ESC headers (no + pin), AUX 1 to 4 on `+VSERVO1` and MAIN 5 to 8 on `+VSERVO2`, a 1x3 UBEC header per rail (CN804, CN805), bulk capacitors, a TVS and a sense divider per rail (DEC-110 to DEC-113). Decided 2026-11-19: C803 (C801 since the 2026-11-22 10:23 save) 68 µF 16 V tantalum (DEC-058) and D807 SMF7.5A unidirectional TVS (DEC-059; SMF8.5A with D808 since DEC-112). RC IN drawn (2026-11-19 15:25 save): SP3031-01ETG ESD (D708 since the 23:17 save; DEC-071), R715 22 Ω (R714 before the 16:03 save) and the U303 SN74LVC1G34DCKR buffer to F100 PA8 (DEC-056, DEC-057); CN706 is a 1x3 2.54 mm header since the 2026-11-20 save, with pin 1 PPM, 2 `+5V`, 3 `GND`, kept as drawn (DEC-098, amends DEC-072). 100 kΩ pull-downs on all 12 PWM lines (DEC-073). Spare outputs removed (DEC-116). Second 68 µF T495 on `+6V` (DEC-097; C802 since the 10:23 save). 4 × 22 µF 25 V X7R 1210 (C803 to C806) add low-ESR bulk, 224 µF nominal (DEC-109). Connector pinouts match DS-009; CN704 silkscreen left (OPEN-023). |
+| PCB | Layout in progress (human owner, commit `9192fe9`, 2026-12-01): 258 footprints, 1573 tracks, 401 vias, 49 zones; `Edge.Cuts` is one 67 × 67 mm rectangle (board outline still OPEN-009). Updated from the schematic for the `+6V` capacitors and the servo rail split (P3-013, P3-014 done) and for the spare output removal (DEC-116). 6 copper layers (DEC-117); layer build and board rules drawn, not decided (OPEN-040). |
 | Library | Project parts for the parts in use. Sensor footprints: IST8310 and BMP581 confirmed by the human owner, with a 30 µm solder mask margin on purpose; ICP-20100 and ICM-45686 match the datasheet body, pitch and pad numbers and are kept without the TDK land-pattern app notes (DEC-086). New: Amass XT30PW-M symbol, footprint and 3D model. MFR and MFR.P/N on the 20 placed, fully specified library symbols; descriptions in one pattern (2026-11-20). |
 
 ## Hardware Design
@@ -109,7 +109,7 @@ State of the saved KiCad files (2026-11-21 11:12 save, commit `3c111fc`). Sheets
 | H743 main controller | Flight stack and interface host; 4 tilt servo outputs (AUX 1 to 4) |
 | F100 IO controller | px4io: 4 ESC and 4 control-surface outputs (MAIN 1 to 8), safety switch and LED, servo rail sense, output failsafe (DEC-051) |
 | Sensors | 2 IMU on SPI1 and SPI4; 2 barometers and the magnetometer on I2C2 |
-| External I/O | SiK telemetry radio, RC receiver (PPM, F100), GPS and compass, air-data sensor, rangefinder, power module, motors (one 4in1 ESC), spare output pads, microSD, GPS module buzzer (no board buzzer), LEDs (DEC-053, DEC-054, DEC-056, DEC-057, DEC-068, DEC-069) |
+| External I/O | SiK telemetry radio, RC receiver (PPM, F100), GPS and compass, air-data sensor, rangefinder, power module, motors (one 4in1 ESC), microSD, GPS module buzzer (no board buzzer), LEDs (DEC-053, DEC-054, DEC-056, DEC-057, DEC-068) |
 | USB / debug | USB FS; H743 debug connector CN602, console + SWD in the Pixhawk Debug Mini order, no NRST (IF-045, DEC-065); F100 console + SWD on test pads TP601 to TP606 (IF-051, DEC-075) |
 | Power | 5 V input, 3.3 V buck, sensor LDO, two servo rails (6 to 8.4 V) |
 
@@ -131,10 +131,10 @@ Interface allocations agreed with the software team (DEC-014, DEC-018) are in sp
 
 | Check | Result | Evidence |
 |---|---|---|
-| Schematic ERC | Whole schematic, report 2026-11-22 10:24 (after the 10:23 `conn-actuator` save): 0 errors, 0 warnings, 13 sheets | [`AO-Horizon-erc.rpt`](hardware/AO-Horizon/documents/verification/AO-Horizon-erc.rpt), run by the human owner. An ERC pass is not a proof of correctness |
+| Schematic ERC | Whole schematic at commit `9192fe9` (2026-12-01): 0 errors, 0 warnings (`kicad-cli`, run by Claude in `/progress-update`, no saved report). Last saved report 2026-11-22 10:24: 0 errors, 0 warnings, 13 sheets | [`AO-Horizon-erc.rpt`](hardware/AO-Horizon/documents/verification/AO-Horizon-erc.rpt), run by the human owner. An ERC pass is not a proof of correctness |
 | Schematic review | Power sheet (2026-11-03 save); connector and actuator sheets (2026-11-19 12:49 save); MCU sheets (2026-11-20, commit `6b01a14`); sensor and USB sheets (2026-11-20 14:29 save); user interface sheet (2026-11-21, commit `7768105`). One row per sheet in the [review record](hardware/AO-Horizon/documents/verification/AO-HORIZON_SCH_REVIEW_RECORD_EN.md), signed by the human owner 2026-11-21 | `sch-review`, spec 4.3 and 4.2; findings open (OPEN-021, OPEN-023); OPEN-038 closed. MCU sheets: the PA9 VBUS MAJOR is fixed (DEC-080); MINOR and INFO findings in `todo.md`. Sensor and USB sheets: no connectivity defect; findings closed by DEC-081 to DEC-085. All 12 bus links traced with the KiCad netlist (16:03 save): every member reaches its allocated pin; the spare outputs reach no pad yet |
 | Pin allocation review | Signed off by the human owner, 2026-11-21: `ALLOCATED`, not `VERIFIED` | [Pin allocation](hardware/AO-Horizon/documents/design/AO-HORIZON_PIN_ALLOCATION_EN.md) section 6 |
-| PCB DRC | `NOT_VERIFIED` | Not run; PCB not routed |
+| PCB DRC | `NOT_VERIFIED` | Not run; routing in progress |
 | BOM / footprint review | `NOT_VERIFIED` | `TBD` |
 | Prototype functional test | `NOT_VERIFIED` | Bench tasks P4-012 to P4-015 open |
 
@@ -144,9 +144,9 @@ The specification tracks every open item in section 8.2 of the [specification](h
 
 - ESC (Tekko32 with AM32): stop on the F100 failsafe pulse, PWM rate, 8-pin pinout, BEC and PWM level (OPEN-017)
 - RC IN: U303 inputs take 5.5 V (ti.com); FS-iA6B PPM level, RC-loss behavior and receiver lead are bench and team items (OPEN-034, P4-016)
-- PCB stackup and board rules drawn, not decided; fabricator confirmation needed (OPEN-040, P3-010)
+- PCB: 6 copper layers decided (DEC-117); layer build and board rules drawn, not decided; fabricator confirmation needed (OPEN-040, P3-010)
 - Board outline, mounting and cable entry (OPEN-009, P3-001)
-- Servo power: two rails, 6 to 8.4 V (DEC-110 to DEC-113); ERC and PCB update for the split (P3-014); copper width and the servo/logic GND join set at layout (OPEN-021, P3-003)
+- Servo power: two rails, 6 to 8.4 V (DEC-110 to DEC-113); route each rail to its header group, copper width and the servo/logic GND join set at layout (OPEN-021, P3-003)
 - Actuator headers: keep the ESC and RC IN headers apart from the servo headers, at placement and on the silkscreen (OPEN-031, P3-002, P3-007)
 - Sensors: ICP-20100 EOL, BMP581 stock and IST8310 lifecycle (OPEN-004, P3-007)
 - Bench checks: reset paths (OPEN-026, P4-002) and sensor power-up order (OPEN-011, P4-015)
