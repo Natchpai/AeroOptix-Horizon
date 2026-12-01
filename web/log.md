@@ -539,4 +539,4 @@ One entry per change: what changed, why, and which files were edited.
   - `src/data/topology.ts`: `p-spare` block and `b-spare` link removed.
   - `src/data/places.ts`: `p-spare` place and zone entry removed; `j-sd`
     and `leds` moved to x 546 and 774.
-  - Checks: `npm run check` and `npm run build` pass.
+  - Checks: `npm run check`, `npm run build` and `npm run test:ui` pass.
