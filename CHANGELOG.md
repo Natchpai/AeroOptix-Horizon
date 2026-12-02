@@ -296,6 +296,8 @@ Notable changes to this hardware project are documented here.
 - Schematic (2026-12-02 14:01 save, human owner): `H7_VCAP` split into `H7_VCAP1` (U201 pin 48, C212) and `H7_VCAP2` (U201 pin 73, C213) on `mcu-main-fc`. ERC (`kicad-cli`): 0 errors, 0 warnings.
 - Project library: `TestPoint_Pad_D2.0mm` Value and `${REFERENCE}` text moved from F.Fab to User.2.
 - Specification rev 0.97 and checklist rev 0.84 (2026-12-02): DEC-118, DEC-119, PCB-003, PCB-004, OPEN-040, REF-04, P3-002, P3-010; `schematic-state.md` regenerated; see the change-note.
+- PCB (2026-12-02 15:33 save, human owner): updated from the schematic (footprint fields); minimum hole clearance 0.18 to 0.20 mm; 4 CN601 hole-clearance DRC errors excluded. First DRC (`kicad-cli`): 0 violations after the exclusions, 0 unconnected, schematic parity clean.
+- Specification rev 0.98 and checklist rev 0.85 (2026-12-02): DEC-119 (topic), DEC-120, DEC-121, DEC-122, PCB-004, OPEN-040 (JLCPCB DFM check), REF-04, P3-005, P3-010; see the change-note.
 
 ### Fixed
 
