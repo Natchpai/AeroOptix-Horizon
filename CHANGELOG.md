@@ -292,6 +292,10 @@ Notable changes to this hardware project are documented here.
 - PCB (commits `3ee7f04` and `9192fe9`, 2026-12-01, human owner): layout in progress, not done; 6-layer stackup; board and zone rules changed (minimum track and clearance 0.127 mm, hole clearance 0.21 mm, zone clearance 0.15 mm); CN707 to CN710 and R716 to R721 removed.
 - Schematic (commit `9192fe9`, 2026-12-01, human owner): spare output pads CN707 to CN710 and resistors R716 to R721 removed from `conn-peripherals`; PE9, PD14 and PD15 no-connect. ERC (`kicad-cli`): 0 errors, 0 warnings.
 - Specification rev 0.96 and checklist rev 0.83 (2026-12-01): DEC-116, DEC-117, IF-017 to IF-019, PCB-001, OPEN-040, REF-04, P2-018, P3-003, P3-010, P3-013 and P3-014 (done); pin allocation rev 0.34, power budget rev 0.43, `schematic-state.md` regenerated; see the change-note.
+- PCB (commits `6c340c1` and `e198c5a` and the 2026-12-02 save, human owner): layout in progress; board rules changed (minimum track and clearance 0.12 mm, hole clearance 0.18 mm, zone clearance 0.22 mm, DRC padstack check ignored); the 90 Ω differential tuning profile for net class `USB_FS` renamed to `90_DP`, same geometry.
+- Schematic (2026-12-02 14:01 save, human owner): `H7_VCAP` split into `H7_VCAP1` (U201 pin 48, C212) and `H7_VCAP2` (U201 pin 73, C213) on `mcu-main-fc`. ERC (`kicad-cli`): 0 errors, 0 warnings.
+- Project library: `TestPoint_Pad_D2.0mm` Value and `${REFERENCE}` text moved from F.Fab to User.2.
+- Specification rev 0.97 and checklist rev 0.84 (2026-12-02): DEC-118, DEC-119, PCB-003, PCB-004, OPEN-040, REF-04, P3-002, P3-010; `schematic-state.md` regenerated; see the change-note.
 
 ### Fixed
 
