@@ -78,9 +78,8 @@ export const places: Record<Level, Record<string, Place>> = {
     h743: { x: 400, y: 200, w: 720, h: 640 },
 
     // on-board I/O, top: 228 apart, centred on the H743 top
-    'j-sd': { x: 432, y: 0 },
-    'p-spare': { x: 660, y: 0 },
-    leds: { x: 888, y: 0 },
+    'j-sd': { x: 546, y: 0 },
+    leds: { x: 774, y: 0 },
 
     // H743 left side, 120 apart: the IMUs, the I2C2 trunk, USB-C and the
     // H743 debug port
@@ -237,7 +236,7 @@ export const zones: Partial<Record<Level, Zone[]>> = {
     {
       id: 'z-io',
       label: 'On-board I/O',
-      blocks: ['j-sd', 'p-spare', 'leds'],
+      blocks: ['j-sd', 'leds'],
     },
     {
       id: 'z-usb-dbg',

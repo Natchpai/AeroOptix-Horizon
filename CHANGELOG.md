@@ -288,6 +288,14 @@ Notable changes to this hardware project are documented here.
 - Claude Code setup synced from Hardware-Copilot `6e5310a`: change tiers (`sch-inspect diff`, preflight `tier`), `STATUS` `CHECKED` as human evidence, generated schematic state (`sch_state.py`). `CLAUDE.md`: Git bullet points to `git-workflow.md`; no LED current findings for D901 and D902.
 - `documents/design/schematic-state.md` (generated, 2026-11-28 11:23 save): parts, fields and nets between sheets, per sheet.
 - Specification rev 0.95 (2026-11-28): no new decisions; 4.2 and 4.3 schematic state rows cut to decisions and evidence, parts moved to `schematic-state.md`; see the change-note.
+- Project library (commit `c467ab8`, 2026-12-01): footprints updated for SM06B-SRSS-TB (JST-SH 6-pin), VQFN-16 3 × 3 mm, LQFP-100 and VSON-8 3 × 3 mm; LQFP-100 3D model updated; LQFP-48 3D model and JEN1006-3.3V-ULC symbol added.
+- PCB (commits `3ee7f04` and `9192fe9`, 2026-12-01, human owner): layout in progress, not done; 6-layer stackup; board and zone rules changed (minimum track and clearance 0.127 mm, hole clearance 0.21 mm, zone clearance 0.15 mm); CN707 to CN710 and R716 to R721 removed.
+- Schematic (commit `9192fe9`, 2026-12-01, human owner): spare output pads CN707 to CN710 and resistors R716 to R721 removed from `conn-peripherals`; PE9, PD14 and PD15 no-connect. ERC (`kicad-cli`): 0 errors, 0 warnings.
+- Specification rev 0.96 and checklist rev 0.83 (2026-12-01): DEC-116, DEC-117, IF-017 to IF-019, PCB-001, OPEN-040, REF-04, P2-018, P3-003, P3-010, P3-013 and P3-014 (done); pin allocation rev 0.34, power budget rev 0.43, `schematic-state.md` regenerated; see the change-note.
+- PCB (commits `6c340c1` and `e198c5a` and the 2026-12-02 save, human owner): layout in progress; board rules changed (minimum track and clearance 0.12 mm, hole clearance 0.18 mm, zone clearance 0.22 mm, DRC padstack check ignored); the 90 Ω differential tuning profile for net class `USB_FS` renamed to `90_DP`, same geometry.
+- Schematic (2026-12-02 14:01 save, human owner): `H7_VCAP` split into `H7_VCAP1` (U201 pin 48, C212) and `H7_VCAP2` (U201 pin 73, C213) on `mcu-main-fc`. ERC (`kicad-cli`): 0 errors, 0 warnings.
+- Project library: `TestPoint_Pad_D2.0mm` Value and `${REFERENCE}` text moved from F.Fab to User.2.
+- Specification rev 0.97 and checklist rev 0.84 (2026-12-02): DEC-118, DEC-119, PCB-003, PCB-004, OPEN-040, REF-04, P3-002, P3-010; `schematic-state.md` regenerated; see the change-note.
 
 ### Fixed
 

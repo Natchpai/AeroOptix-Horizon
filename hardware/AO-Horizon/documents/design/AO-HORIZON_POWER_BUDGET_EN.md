@@ -1,7 +1,7 @@
 # AeroOptix-Horizon: Power Budget
 
-**Revision:** 0.42
-**Updated:** 2026-11-28
+**Revision:** 0.43
+**Updated:** 2026-12-01
 **Status:** Draft record with open `TBD` rows. The main 3.3 V buck is TPS62142RGTR (DEC-012), the 5 V input is a TPS2121 power mux with a 1.5 A limit (DEC-029, DEC-030) and the `+3V3A` LDO is TPS73533DRBR (DEC-027). No other rail, regulator or protection part is approved. Not a verification record.
 **Requirement refs:** PWR-010 to PWR-015, SAF-012 to SAF-014, OPEN-006 (closed), OPEN-011, OPEN-021 (servo load, was OPEN-007), OPEN-024 (closed), OPEN-025 (closed; bench check P4-012), OPEN-028, OPEN-041. Decisions: DEC-007, DEC-010, DEC-011, DEC-012, DEC-018, DEC-019, DEC-053, DEC-054, DEC-025, DEC-027, DEC-028, DEC-029, DEC-030, DEC-031, DEC-032, DEC-033, DEC-034, DEC-035, DEC-036, DEC-037, DEC-038, DEC-039, DEC-040, DEC-043, DEC-044, DEC-048, DEC-055, DEC-058, DEC-059, DEC-108, DEC-110 to DEC-114 (servo rails). Checklist tasks: P0-017 (done), P2-010 (calculations in sections 5 and 11).
 **Decision owner:** Hardware
@@ -101,7 +101,7 @@ All of this current passes through the rail input headers CN804 (`+VSERVO1`) and
 | ---- | --- | --- | ------------ | ------------ | ----- |
 | Tilt servos, RDS3235 (team design), `+VSERVO1` | IF-034 to IF-037 | 4 | Idle 5 mA; about 0.5 A peak while moving under hand load, about 0 A when stopped (human owner, 2026-11-24; supply voltage and instrument not stated, `NOT_VERIFIED`); loaded running current TBD (team bench target: all 4 at or below 10 A while tilting 0 to 90° at hover thrust) | Stall 2.1 A at 6 V (DS3235 sheet; RDS3235 match `ASSUMED`) | `VERIFIED` (sheet values); load current `TBD` |
 | Flaperon and ruddervator servos, Kingmax C507 V2 (human owner, 2026-11-19), `+VSERVO2` | IF-030 to IF-033 | 4 | Idle 10 mA, no-load 130 mA, rated working 0.65 A at 2.0 kg·cm | Stall 1.2 A at 6 V (C507 sheet; V2 match `ASSUMED`) | `VERIFIED` (sheet values) |
-| Spare outputs on the H743 | IF-017 to IF-019 | 0 planned (DEC-018); pads only | - | - | - |
+| Spare outputs on the H743 | IF-017 to IF-019 | 0; removed (DEC-116) | - | - | - |
 
 All 8 servos can move at the same time (team): the tilt servos move all the time in hover, and the 4 surface servos move together in cruise.
 

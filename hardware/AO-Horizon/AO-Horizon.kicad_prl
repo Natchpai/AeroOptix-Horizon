@@ -1,11 +1,16 @@
 {
   "board": {
-    "active_layer": 5,
+    "active_layer": 0,
     "active_layer_preset": "",
-    "auto_track_width": true,
-    "hidden_netclasses": [],
-    "hidden_nets": [],
-    "high_contrast_mode": 0,
+    "auto_track_width": false,
+    "hidden_netclasses": [
+      "+3V3"
+    ],
+    "hidden_nets": [
+      "+3V3",
+      "/Top/Power Supplies/3V3_SW"
+    ],
+    "high_contrast_mode": 1,
     "net_color_mode": 2,
     "opacity": {
       "images": 0.6,
@@ -13,21 +18,21 @@
       "shapes": 1.0,
       "tracks": 1.0,
       "vias": 1.0,
-      "zones": 0.6
+      "zones": 0.8100000023841858
     },
     "prototype_zone_fills": false,
     "selection_filter": {
-      "dimensions": false,
-      "footprints": false,
+      "dimensions": true,
+      "footprints": true,
       "graphics": false,
-      "keepouts": false,
+      "keepouts": true,
       "lockedItems": false,
-      "otherItems": false,
-      "pads": false,
+      "otherItems": true,
+      "pads": true,
       "text": true,
-      "tracks": false,
-      "vias": false,
-      "zones": false
+      "tracks": true,
+      "vias": true,
+      "zones": true
     },
     "visible_items": [
       "vias",
@@ -50,7 +55,7 @@
       "conflict_shadows",
       "shapes"
     ],
-    "visible_layers": "ffffffff_ffffffff_fffffff5_ffffffff",
+    "visible_layers": "ffffffff_ffffffff_fffffff5_fffffaff",
     "zone_display_mode": 0
   },
   "git": {
@@ -76,6 +81,8 @@
       false,
       false,
       false,
+      false,
+      false,
       false
     ],
     "col_order": [
@@ -90,21 +97,25 @@
       8,
       9,
       10,
-      11
+      11,
+      12,
+      13
     ],
     "col_widths": [
-      156,
-      141,
-      103,
+      162,
+      147,
+      91,
       71,
-      103,
-      103,
-      103,
+      91,
+      91,
+      91,
       74,
-      103,
-      103,
-      103,
-      813
+      91,
+      91,
+      91,
+      91,
+      91,
+      0
     ],
     "custom_group_rules": [],
     "expanded_rows": [],
@@ -113,7 +124,7 @@
     "filter_text": "",
     "group_by_constraint": false,
     "group_by_netclass": false,
-    "show_time_domain_details": false,
+    "show_time_domain_details": true,
     "show_unconnected_nets": false,
     "show_zero_pad_nets": false,
     "sort_ascending": true,
