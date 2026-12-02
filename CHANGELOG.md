@@ -302,6 +302,7 @@ Notable changes to this hardware project are documented here.
 - Specification rev 0.99 and checklist rev 0.86 (2026-12-02): DEC-123, PCB-002, OPEN-040 (stackup match, USB impedance), OPEN-021 (servo copper), REF-04, P3-010; see the change-note.
 - Specification rev 1.00 and checklist rev 0.87 (2026-12-02): DEC-124, OPEN-021 (servo GND and magnetometer risk), REF-04, P3-002 (placement check), P4-017; still a draft, not a release; see the change-note.
 - Team messages (`hardware/message.md`): question on the UBEC output ground (OPEN-021).
+- Specification rev 1.01 and checklist rev 0.88 (2026-12-02): OPEN-021 (UBEC output not isolated), REF-04; team question removed from `hardware/message.md`; see the change-note.
 
 ### Fixed
 
