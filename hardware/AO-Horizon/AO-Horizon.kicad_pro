@@ -76,7 +76,24 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "hole_clearance|121955000|103550000|a14f9f2f-9aa7-437d-8d42-483c69cff184|64de3ed6-5452-4238-965d-55f9ce617c78",
+          ""
+        ],
+        [
+          "hole_clearance|121955000|103550000|c1ae3590-162a-48f7-a9d3-0574c8afc4da|64de3ed6-5452-4238-965d-55f9ce617c78",
+          ""
+        ],
+        [
+          "hole_clearance|121955000|109650000|486dfe92-0d83-4b49-bac6-c1185e9dc98d|b58af07f-997a-45b7-b955-0d6386a5cb68",
+          ""
+        ],
+        [
+          "hole_clearance|121955000|109650000|530f045e-f4b0-4a70-a3bd-aae62847cfbc|b58af07f-997a-45b7-b955-0d6386a5cb68",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -150,7 +167,7 @@
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.2,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.18,
+        "min_hole_clearance": 0.2,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
