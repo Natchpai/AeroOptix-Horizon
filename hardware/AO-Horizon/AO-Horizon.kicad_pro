@@ -60,7 +60,7 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.15,
+          "min_clearance": 0.22,
           "min_island_area": 10.0,
           "min_thickness": 0.2,
           "pad_connection": 3,
@@ -117,7 +117,7 @@
         "net_conflict": "warning",
         "nonmirrored_text_on_back_layer": "warning",
         "npth_inside_courtyard": "ignore",
-        "padstack": "warning",
+        "padstack": "ignore",
         "pth_inside_courtyard": "error",
         "shorting_items": "error",
         "silk_edge_clearance": "warning",
@@ -146,11 +146,11 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.127,
+        "min_clearance": 0.12,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.2,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.21,
+        "min_hole_clearance": 0.18,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
@@ -159,7 +159,7 @@
         "min_text_height": 1.0,
         "min_text_thickness": 0.15,
         "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.127,
+        "min_track_width": 0.12,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.6,
         "solder_mask_to_copper_clearance": 0.0,
@@ -648,7 +648,7 @@
         "pcb_color": "rgb(147, 51, 234)",
         "priority": 9,
         "schematic_color": "rgb(147, 51, 234)",
-        "tuning_profile": "50_SE",
+        "tuning_profile": "",
         "wire_width": 12
       },
       {
@@ -680,7 +680,7 @@
         "pcb_color": "rgb(194, 77, 234)",
         "priority": 11,
         "schematic_color": "rgb(194, 77, 234)",
-        "tuning_profile": "50_SE",
+        "tuning_profile": "",
         "wire_width": 12
       },
       {
@@ -688,7 +688,7 @@
         "pcb_color": "rgb(33, 177, 226)",
         "priority": 12,
         "schematic_color": "rgb(33, 177, 226)",
-        "tuning_profile": "50_SE",
+        "tuning_profile": "90_DP",
         "wire_width": 12
       }
     ],
@@ -1387,19 +1387,11 @@
             "signal_layer": "F.Cu",
             "top_reference_layer": "UNDEFINED",
             "width": 150000
-          },
-          {
-            "bottom_reference_layer": "In2.Cu",
-            "delay": 6985500,
-            "diff_pair_gap": 0,
-            "signal_layer": "In1.Cu",
-            "top_reference_layer": "F.Cu",
-            "width": 150000
           }
         ],
-        "profile_name": "50_SE",
-        "target_impedance": 50.0,
-        "type": 0,
+        "profile_name": "90_DP",
+        "target_impedance": 90.0,
+        "type": 1,
         "via_overrides": [],
         "via_prop_delay": 0
       }
