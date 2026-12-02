@@ -300,6 +300,8 @@ Notable changes to this hardware project are documented here.
 - Specification rev 0.98 and checklist rev 0.85 (2026-12-02): DEC-119 (topic), DEC-120, DEC-121, DEC-122, PCB-004, OPEN-040 (JLCPCB DFM check), REF-04, P3-005, P3-010; see the change-note.
 - PCB (2026-12-02 15:49 save, human owner): B.Cu and In2.Cu pour under each servo header row on `+VSERVO1` and `+VSERVO2`; unused inner-layer rings removed on through-hole pads; default zone pad connection set to solid. DRC (`kicad-cli`): 0 unconnected, schematic parity clean, 13 `lib_footprint_mismatch` warnings from the removed rings.
 - Specification rev 0.99 and checklist rev 0.86 (2026-12-02): DEC-123, PCB-002, OPEN-040 (stackup match, USB impedance), OPEN-021 (servo copper), REF-04, P3-010; see the change-note.
+- Specification rev 1.00 and checklist rev 0.87 (2026-12-02): DEC-124, OPEN-021 (servo GND and magnetometer risk), REF-04, P3-002 (placement check), P4-017; still a draft, not a release; see the change-note.
+- Team messages (`hardware/message.md`): question on the UBEC output ground (OPEN-021).
 
 ### Fixed
 
