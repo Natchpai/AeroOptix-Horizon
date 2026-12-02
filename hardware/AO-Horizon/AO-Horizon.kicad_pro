@@ -648,7 +648,7 @@
         "pcb_color": "rgb(147, 51, 234)",
         "priority": 9,
         "schematic_color": "rgb(147, 51, 234)",
-        "tuning_profile": "",
+        "tuning_profile": "50_SE",
         "wire_width": 12
       },
       {
@@ -680,7 +680,7 @@
         "pcb_color": "rgb(194, 77, 234)",
         "priority": 11,
         "schematic_color": "rgb(194, 77, 234)",
-        "tuning_profile": "",
+        "tuning_profile": "50_SE",
         "wire_width": 12
       },
       {
@@ -688,7 +688,7 @@
         "pcb_color": "rgb(33, 177, 226)",
         "priority": 12,
         "schematic_color": "rgb(33, 177, 226)",
-        "tuning_profile": "USB_FS",
+        "tuning_profile": "50_SE",
         "wire_width": 12
       }
     ],
@@ -1387,11 +1387,19 @@
             "signal_layer": "F.Cu",
             "top_reference_layer": "UNDEFINED",
             "width": 150000
+          },
+          {
+            "bottom_reference_layer": "In2.Cu",
+            "delay": 6985500,
+            "diff_pair_gap": 0,
+            "signal_layer": "In1.Cu",
+            "top_reference_layer": "F.Cu",
+            "width": 150000
           }
         ],
-        "profile_name": "USB_FS",
-        "target_impedance": 90.0,
-        "type": 1,
+        "profile_name": "50_SE",
+        "target_impedance": 50.0,
+        "type": 0,
         "via_overrides": [],
         "via_prop_delay": 0
       }

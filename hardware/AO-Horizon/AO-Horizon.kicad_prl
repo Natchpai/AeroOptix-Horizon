@@ -1,6 +1,6 @@
 {
   "board": {
-    "active_layer": 2,
+    "active_layer": 0,
     "active_layer_preset": "",
     "auto_track_width": false,
     "hidden_netclasses": [
@@ -18,7 +18,7 @@
       "shapes": 1.0,
       "tracks": 1.0,
       "vias": 1.0,
-      "zones": 0.8999999761581421
+      "zones": 0.8100000023841858
     },
     "prototype_zone_fills": false,
     "selection_filter": {
@@ -55,7 +55,7 @@
       "conflict_shadows",
       "shapes"
     ],
-    "visible_layers": "ffffffff_ffffffff_fffffff5_fffffeef",
+    "visible_layers": "ffffffff_ffffffff_fffffff5_fffffaff",
     "zone_display_mode": 0
   },
   "git": {
@@ -115,7 +115,7 @@
       91,
       91,
       91,
-      710
+      0
     ],
     "custom_group_rules": [],
     "expanded_rows": [],
@@ -124,7 +124,7 @@
     "filter_text": "",
     "group_by_constraint": false,
     "group_by_netclass": false,
-    "show_time_domain_details": false,
+    "show_time_domain_details": true,
     "show_unconnected_nets": false,
     "show_zero_pad_nets": false,
     "sort_ascending": true,
