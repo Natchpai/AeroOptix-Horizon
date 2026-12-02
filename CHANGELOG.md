@@ -304,6 +304,7 @@ Notable changes to this hardware project are documented here.
 - Team messages (`hardware/message.md`): question on the UBEC output ground (OPEN-021).
 - Specification rev 1.01 and checklist rev 0.88 (2026-12-02): OPEN-021 (UBEC output not isolated), REF-04; team question removed from `hardware/message.md`; see the change-note.
 - Specification rev 1.02 and checklist rev 0.89 (2026-12-02): DEC-125, OPEN-040 (USB item closed), REF-04, P3-010; see the change-note.
+- Specification rev 1.03 and checklist rev 0.90 (2026-12-02): DEC-126, DEC-121 (notes), OPEN-021, OPEN-040, REF-04, P3-010; see the change-note.
 
 ### Fixed
 
