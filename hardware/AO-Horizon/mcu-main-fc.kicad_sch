@@ -13001,7 +13001,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "STM32H743VIT6TR"
+		(property "Value" "STM32H743VIT6"
 			(at 219.4277 217.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13046,7 +13046,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5271084"
+		(property "LCSC" "C114409"
 			(at 214.63 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -13068,7 +13068,7 @@
 				)
 			)
 		)
-		(property "MFR.P/N" "STM32H743VIT6TR"
+		(property "MFR.P/N" "STM32H743VIT6"
 			(at 214.63 146.05 0)
 			(hide yes)
 			(show_name no)

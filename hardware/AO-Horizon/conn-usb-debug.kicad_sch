@@ -6014,6 +6014,17 @@
 				)
 			)
 		)
+		(property "STATUS" "CHECKED"
+			(at 241.3 177.8 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7d6ac8ef-1079-45ec-a1eb-9873cf709acc")
 		)
@@ -6681,7 +6692,7 @@
 				)
 			)
 		)
-		(property "STATUS" ""
+		(property "STATUS" "CHECKED"
 			(at 241.3 186.69 90)
 			(hide yes)
 			(show_name no)
@@ -7234,6 +7245,17 @@
 				)
 			)
 		)
+		(property "STATUS" "CHECKED"
+			(at 241.3 180.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "39c36675-33cf-41f1-aada-f425b1317ba7")
 		)
@@ -7532,6 +7554,17 @@
 				)
 			)
 		)
+		(property "STATUS" "CHECKED"
+			(at 241.3 172.72 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5b269fb2-6ff1-4828-bba7-c359ae48ec1c")
 		)
@@ -7678,6 +7711,17 @@
 		)
 		(property "Description" "test point"
 			(at 241.3 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "STATUS" "CHECKED"
+			(at 241.3 156.21 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

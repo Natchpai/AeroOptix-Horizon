@@ -46,7 +46,7 @@ Rules for content, drawing, look and checks are in `CLAUDE.md`. Commands are in 
 - **Bundle:** the Ctrl+K menu loads when the browser is idle or on first open. `meta`, `ids`, `pins` and `progress` JSON form the `records` chunk (406 kB, 86 kB gzip), which every page needs; the old 593 kB `search-provider` chunk was mostly this data, so the first load fell only from 228 to 215 kB gzip. The remaining Vite size warning is `model-viewer`, loaded only on the Showcase.
 - **Showcase** shows `web/public/models/ao-horizon.glb` with `@google/model-viewer`. The KiCad GLB sets only a base colour per material, so `fixMaterials()` sets metallic and roughness by colour; lighting is `legacy`, `neutral` tone mapping, exposure 1. The engineer re-exports the GLB after layout changes (a PCB output) and commits it:
   `"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" pcb export glb --subst-models --include-silkscreen --include-soldermask -o web/public/models/ao-horizon.glb hardware/AO-Horizon/AO-Horizon.kicad_pcb`
-  The current GLB (2026-11-21, 8.1 MB) came from an uncommitted PCB with many parts not yet placed.
+  The current GLB (2026-12-03, 8.7 MB) is from the placed and routed board (commit `4098084`). Use only these flags: the PCB editor export with tracks, pads and zones on gave 35 to 51 MB, mostly copper.
 
 ## Engineer decisions
 
@@ -106,7 +106,7 @@ Rules for content, drawing, look and checks are in `CLAUDE.md`. Commands are in 
 
 - [ ] Engineer reviews the Traceability flag lists (3 no task, 29 no decision or diagram).
 - [ ] Engineer reviews the `npm run drift` list (24 findings) and decides which site texts to fix.
-- [ ] Re-export the board GLB once the parts are placed.
+- [x] Re-export the board GLB once the parts are placed (2026-12-03, 8.7 MB, no copper).
 - [x] Commit the BOM CSV with the BOM page (`BOM_AO-Horizon_A_2026-11-22.csv`): the build fails without a CSV, in CI and on Pages.
 - [x] `pages.yml` and `web-test.yml` also run on changes in `hardware/AO-Horizon/documents/manufacturing/Assembly/BOM/` (engineer, 2026-11-22), so a BOM-only commit rebuilds the site.
 - [x] Check and deploy the BOM Description, 768 px fixes, BOM workflow triggers and the engineer's spec 0.89 and 0.90 changes (PR #62, squash-merged as `c996645` and deployed 2026-11-22; `main` merged into `dev`).
