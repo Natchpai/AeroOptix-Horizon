@@ -11,13 +11,15 @@ import {
 import { Main } from '@/components/layout/main'
 import { SiteHeader } from '@/components/layout/site-header'
 
+/** KiCad 3D render of the top side; the WebP is a 1200 px copy of the PNG. */
+const topRender = {
+  png: 'images/Render_AO-Horizon_Top_REVA.png',
+  webp: 'images/Render_AO-Horizon_Top_REVA.webp',
+  width: 1200,
+  height: 1200,
+}
+
 const planned = [
-  {
-    title: 'Renders',
-    text: 'Top and bottom renders of the PCB once the layout is checked.',
-    icon: Image,
-    color: 'var(--bus-uart)',
-  },
   {
     title: 'Photos and tests',
     text: 'Bring-up photos and bench results, after boards are built.',
@@ -76,11 +78,12 @@ export function Showcase() {
         <div>
           <h1 className='text-2xl font-bold tracking-tight'>Showcase</h1>
           <p className='text-muted-foreground'>
-            The board as it stands in KiCad. Renders and photos follow later.
+            The board as it stands in KiCad. Photos follow once boards are built.
           </p>
         </div>
         {model ? <BoardViewer /> : <NoModel />}
         <div className='grid gap-4 md:grid-cols-2'>
+          <TopRender />
           {planned.map((p) => (
             <Card key={p.title} className='border-dashed'>
               <CardHeader>
@@ -198,6 +201,42 @@ function BoardViewer() {
             </div>
           )}
         </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+function TopRender() {
+  const base = import.meta.env.BASE_URL
+  return (
+    <Card className='gap-3 overflow-hidden'>
+      <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-2'>
+        <div className='space-y-1'>
+          <CardTitle className='flex items-center gap-2 text-base'>
+            <Image className='size-4 text-primary' /> Top render
+          </CardTitle>
+          <CardDescription>
+            Board {meta.boardRevision}, rendered in KiCad. Bottom render follows.
+          </CardDescription>
+        </div>
+        <a
+          href={`${base}${topRender.png}`}
+          target='_blank'
+          rel='noreferrer'
+          className='inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs hover:border-primary/60 hover:text-primary'
+        >
+          <Download className='size-3.5' /> Full size
+        </a>
+      </CardHeader>
+      <CardContent className='px-0'>
+        <img
+          src={`${base}${topRender.webp}`}
+          width={topRender.width}
+          height={topRender.height}
+          loading='lazy'
+          alt='AeroOptix-Horizon flight controller PCB, top side, KiCad 3D render'
+          className='h-auto w-full'
+        />
       </CardContent>
     </Card>
   )

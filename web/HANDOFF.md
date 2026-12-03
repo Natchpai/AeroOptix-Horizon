@@ -44,9 +44,10 @@ Rules for content, drawing, look and checks are in `CLAUDE.md`. Commands are in 
 - **Pinout layout:** the package and the pin details (or, with no pin picked, a per-bus pin count from 1280 px) sit side by side; the pin tables run full width below. Picking a table row scrolls the details into view. "By peripheral" (`?view=peripheral`) swaps the table for one box per peripheral; the group is the start of the signal text (`src/features/pinout/peripherals.ts`), and a pin pick or MCU switch keeps the view. Both views filter with the one `pinMatches`. Function, DS and Plan text render with `MdText`; the package pin hover titles drop the backticks, since the SVG export clones them.
 - **knip** ignores exports used in their own file (`ignoreExportsUsedInFile: true`), which covers the per-view arrays in `topology.ts`.
 - **Bundle:** the Ctrl+K menu loads when the browser is idle or on first open. `meta`, `ids`, `pins` and `progress` JSON form the `records` chunk (406 kB, 86 kB gzip), which every page needs; the old 593 kB `search-provider` chunk was mostly this data, so the first load fell only from 228 to 215 kB gzip. The remaining Vite size warning is `model-viewer`, loaded only on the Showcase.
-- **Showcase** shows `web/public/models/ao-horizon.glb` with `@google/model-viewer`. The KiCad GLB sets only a base colour per material, so `fixMaterials()` sets metallic and roughness by colour; lighting is `legacy`, `neutral` tone mapping, exposure 1. The engineer re-exports the GLB after layout changes (a PCB output) and commits it:
-  `"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" pcb export glb --subst-models --include-silkscreen --include-soldermask -o web/public/models/ao-horizon.glb hardware/AO-Horizon/AO-Horizon.kicad_pcb`
-  The current GLB (2026-12-03, 8.7 MB) is from the placed and routed board (commit `4098084`). Use only these flags: the PCB editor export with tracks, pads and zones on gave 35 to 51 MB, mostly copper.
+- **Showcase** shows `web/public/models/ao-horizon.glb` with `@google/model-viewer`, then the top render `web/public/images/Render_AO-Horizon_Top_REVA.webp` (a 1200 px WebP copy of the engineer's PNG, which the "Full size" link opens). The KiCad GLB sets only a base colour per material, so `fixMaterials()` sets metallic and roughness by colour; lighting is `legacy`, `neutral` tone mapping, exposure 1. The engineer re-exports the GLB after layout changes (a PCB output), with top and bottom copper (engineer, 2026-12-03), then compresses it with Draco and commits it:
+  `"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe" pcb export glb --subst-models --include-silkscreen --include-soldermask --include-tracks --include-pads --include-zones -f -o web/public/models/ao-horizon.glb hardware/AO-Horizon/AO-Horizon.kicad_pcb`
+  `npx -y @gltf-transform/cli@4.1.1 optimize web/public/models/ao-horizon.glb web/public/models/ao-horizon.glb --compress draco --texture-compress false --simplify false --palette false --flatten false --instance false`
+  2026-12-03: 34.8 MB raw, 1.8 MB after. Keep the `false` flags: palette merges the materials into textures and breaks `fixMaterials()`, flatten drops the part names, and instancing makes model-viewer log "Mesh is missing primitive index association". Do not use `--compress meshopt`: model-viewer needs `meshoptDecoderLocation` set first and the model fails to load. Draco decodes with model-viewer's default decoder from gstatic.com. Inner copper stays out (`--include-inner-copper` not set).
 
 ## Engineer decisions
 
@@ -106,7 +107,7 @@ Rules for content, drawing, look and checks are in `CLAUDE.md`. Commands are in 
 
 - [ ] Engineer reviews the Traceability flag lists (3 no task, 29 no decision or diagram).
 - [ ] Engineer reviews the `npm run drift` list (24 findings) and decides which site texts to fix.
-- [x] Re-export the board GLB once the parts are placed (2026-12-03, 8.7 MB, no copper).
+- [x] Re-export the board GLB once the parts are placed (2026-12-03; now with top and bottom copper, 1.8 MB after Draco).
 - [x] Commit the BOM CSV with the BOM page (`BOM_AO-Horizon_A_2026-11-22.csv`): the build fails without a CSV, in CI and on Pages.
 - [x] `pages.yml` and `web-test.yml` also run on changes in `hardware/AO-Horizon/documents/manufacturing/Assembly/BOM/` (engineer, 2026-11-22), so a BOM-only commit rebuilds the site.
 - [x] Check and deploy the BOM Description, 768 px fixes, BOM workflow triggers and the engineer's spec 0.89 and 0.90 changes (PR #62, squash-merged as `c996645` and deployed 2026-11-22; `main` merged into `dev`).
