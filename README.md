@@ -9,7 +9,7 @@
 > **Baseline:** `NOT_ESTABLISHED`
 > **KiCad:** `10.0.8`
 
-> **Draft specification (rev 1.03, 2026-12-02): NOT FOR FABRICATION.** Everything below is a design target from the specification, not a verified result. Values not yet decided are shown as `TBD`.
+> **Draft specification (rev 1.04, 2026-12-03): NOT FOR FABRICATION.** Everything below is a design target from the specification, not a verified result. Values not yet decided are shown as `TBD`.
 
 ## Overview
 
@@ -147,8 +147,8 @@ The specification tracks every open item in section 8.2 of the [specification](h
 - PCB: 6 copper layers (DEC-117), JLC06161H-3313 layer build (DEC-123) and board rules (DEC-119, DEC-120) decided; USB pair accepted (DEC-125); CN601 gap accepted (DEC-121); via size and copper finish left (OPEN-040, P3-010)
 - Board outline, mounting and cable entry (OPEN-009, P3-001)
 - Servo power: two rails, 6 to 8.4 V (DEC-110 to DEC-113); rail copper drawn; servo return current through CN101 (UBEC output not isolated) may disturb the secondary compass U503 (GPS compass is main, DEC-124); bench check P4-017 (OPEN-021, P3-003)
-- Actuator headers: keep the ESC and RC IN headers apart from the servo headers, at placement and on the silkscreen (OPEN-031, P3-002, P3-007)
-- Sensors: ICP-20100 EOL, BMP581 stock and IST8310 lifecycle (OPEN-004, P3-007)
+- Actuator headers: keep the ESC and RC IN headers apart from the servo headers, at placement and on the silkscreen (OPEN-031, P3-002, P3-015)
+- Sensors: ICP-20100 EOL, BMP581 stock and IST8310 lifecycle (OPEN-004, P3-015)
 - Bench checks: reset paths (OPEN-026, P4-002) and sensor power-up order (OPEN-011, P4-015)
 - Firmware: HSE bypass on both MCUs (OPEN-028, P2-005)
 

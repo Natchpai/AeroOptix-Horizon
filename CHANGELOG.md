@@ -305,6 +305,12 @@ Notable changes to this hardware project are documented here.
 - Specification rev 1.01 and checklist rev 0.88 (2026-12-02): OPEN-021 (UBEC output not isolated), REF-04; team question removed from `hardware/message.md`; see the change-note.
 - Specification rev 1.02 and checklist rev 0.89 (2026-12-02): DEC-125, OPEN-040 (USB item closed), REF-04, P3-010; see the change-note.
 - Specification rev 1.03 and checklist rev 0.90 (2026-12-02): DEC-126, DEC-121 (notes), OPEN-021, OPEN-040, REF-04, P3-010; see the change-note.
+- Schematic (2026-12-03 12:19 save, human owner): rail test pads TP101 to TP104 on `power_supplies`; U201 MFR.P/N `STM32H743VIT6`, LCSC C114409. ERC (`kicad-cli`): 0 errors, 0 warnings.
+- PCB (2026-12-03 12:49 save, human owner): TP101 to TP104 placed; In1.Cu to In4.Cu set to layer type `power`; `GND` pours on In2.Cu; B.Cu copper logo.
+- Project library: new `0_Graphics` footprint library (`NP_Logo_5mm`, `NP_Logo_Copper_4mm`); `TestPoint_NoSilk_D1.0mm_Top` `${REFERENCE}` text moved from User.1 to User.2.
+- Schematic (2026-12-03 14:32 save, human owner): U201 Value `STM32H743VIT6`; STATUS `CHECKED` on H901 to H904, TP101 to TP104 and TP601 to TP605. ERC (`kicad-cli`): 0 errors, 0 warnings.
+- PCB (2026-12-03 14:30 save, human owner): 17 DRC exclusions added; zone defaults 0.25 mm clearance, 0.15 mm width and spoke. DRC (human owner's report): 0 violations, 0 unconnected.
+- Specification rev 1.04 and checklist rev 0.91 (2026-12-03): DEC-127, DEC-128, DEC-129 (BOM rev-A released, components ordered), DEC-130 (DRC exclusions), DEC-119 (notes), CMP-001, CMP-004, TST-004, OPEN-004, OPEN-023, OPEN-031, REF-04, P3-005, P3-007 (`DONE`), P3-015; phase stays PRELIMINARY; see the change-note.
 
 ### Fixed
 

@@ -2571,6 +2571,17 @@
 				)
 			)
 		)
+		(property "STATUS" "CHECKED"
+			(at 182.88 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "effbb7d4-f5df-416b-9463-7124884153fc")
 		)
@@ -2719,6 +2730,17 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
+			(at 212.09 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "STATUS" "CHECKED"
 			(at 212.09 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -3055,6 +3077,17 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
+			(at 212.09 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "STATUS" "CHECKED"
 			(at 212.09 212.09 0)
 			(hide yes)
 			(show_name no)
@@ -3593,6 +3626,17 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
+			(at 182.88 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "STATUS" "CHECKED"
 			(at 182.88 201.93 0)
 			(hide yes)
 			(show_name no)

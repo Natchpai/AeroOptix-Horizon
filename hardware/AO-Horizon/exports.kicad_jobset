@@ -127,6 +127,23 @@
         "variant_names": []
       },
       "type": "sch_export_bom"
+    },
+    {
+      "description": "",
+      "id": "2e615640-91fa-491e-8cf5-7e06eb6b4587",
+      "settings": {
+        "description": "",
+        "fail_on_error": true,
+        "format": "report",
+        "output_filename": "",
+        "parity": true,
+        "refill_zones": false,
+        "report_all_track_errors": true,
+        "save_board": false,
+        "severity": 48,
+        "units": "mm"
+      },
+      "type": "pcb_drc"
     }
   ],
   "meta": {
@@ -160,7 +177,8 @@
       "description": "Verification",
       "id": "a5ee921f-6ceb-4738-9d2f-c705a7f66929",
       "only": [
-        "e0166509-d3c1-4404-b73e-d63b61da4ec6"
+        "e0166509-d3c1-4404-b73e-d63b61da4ec6",
+        "2e615640-91fa-491e-8cf5-7e06eb6b4587"
       ],
       "settings": {
         "output_path": "documents/verification"

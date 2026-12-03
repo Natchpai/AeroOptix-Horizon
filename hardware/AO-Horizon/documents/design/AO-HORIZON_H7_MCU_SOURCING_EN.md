@@ -1,8 +1,9 @@
 # AeroOptix-Horizon: STM32H743VI Price and Stock
 
-**Revision:** 0.1
-**Updated:** 2026-10-16
-**Status:** Snapshot 2026-10-16; refresh before buying. Working summary. Not a quote. No part is approved.
+**Revision:** 0.2
+**Updated:** 2026-12-03
+**Status:** Snapshot 2026-10-16; refresh before buying. Working summary. Not a quote.
+**Chosen part:** STM32H743VIT6 (tray), LCSC C114409 (spec DEC-127, 2026-12-03). The price and stock below are still the 2026-10-16 snapshot.
 **Requirement refs:** CMP-001 (spec).
 **Decision owner:** Human engineer
 
