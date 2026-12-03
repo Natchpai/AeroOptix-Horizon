@@ -16,7 +16,7 @@ const topRender = {
   png: 'images/Render_AO-Horizon_Top_REVA.png',
   webp: 'images/Render_AO-Horizon_Top_REVA.webp',
   width: 1200,
-  height: 1136,
+  height: 1200,
 }
 
 const planned = [
