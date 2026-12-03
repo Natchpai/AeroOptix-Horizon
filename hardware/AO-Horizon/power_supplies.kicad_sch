@@ -4552,6 +4552,19 @@
 		)
 		(uuid "359d1045-d7b9-4b1f-af8d-6c363e27af2a")
 	)
+	(text "ST is high when the output is Hi-Z or IN1\nIt is low when IN2 is powering the output"
+		(exclude_from_sim no)
+		(at 306.07 90.17 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left top)
+		)
+		(uuid "35de30a2-cb52-44e8-95b6-d4db5e5603a6")
+	)
 	(text "Power Good Pin Logic (TPS6214x)"
 		(exclude_from_sim no)
 		(at 146.05 205.74 0)
