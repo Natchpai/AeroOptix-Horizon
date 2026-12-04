@@ -540,3 +540,59 @@ One entry per change: what changed, why, and which files were edited.
   - `src/data/places.ts`: `p-spare` place and zone entry removed; `j-sd`
     and `leds` moved to x 546 and 774.
   - Checks: `npm run check`, `npm run build` and `npm run test:ui` pass.
+
+## 2026-12-03 T1: Showcase lighting, bottom light and silkscreen fix
+
+- What: the 3D board uses a studio lighting map instead of model-viewer's
+  `legacy` room: a key light above left, a fill on the right, a rim light
+  from behind, a broad light from below and a small one below behind. The
+  camera can now turn fully under the board (polar 0 to 180 deg). The
+  silkscreen is drawn opaque, so it no longer vanishes when the board turns.
+- Why: the engineer asked for better lighting and a bottom light. The
+  bottom side was dark and flat, and the top looked washed out. KiCad
+  exports both silk (alpha 0.9) and mask (alpha 0.83) as blended
+  materials; their draw order changes with the view, and from some angles
+  the mask covered the silk.
+- Files:
+  - `scripts/make-env.ts` (new): writes `public/env/studio.hdr`, a
+    256 x 128 uncompressed RGBE equirect map (131 kB). Lights are a table
+    at the top of the script.
+  - `public/env/studio.hdr` (new, generated).
+  - `package.json`: `npm run env`.
+  - `src/styles/index.css`: `@source not '../../public/env'`.
+  - `src/features/showcase/index.tsx`: `environment-image` points at the
+    map; `min-camera-orbit` and `max-camera-orbit`; `fixMaterials()` sets
+    the silk material to `OPAQUE`.
+  - Checks: `npm run build` passes; headless screenshots at five camera
+    angles, and silk compared opaque against blended at four angles.
+
+## 2026-12-05 T1: board model from the Rev A release
+
+- What: the Showcase GLB is re-exported from the Rev A release PCB
+  (commit `8016f15`) with the same `kicad-cli` and `gltf-transform` commands
+  as before: 34.7 MB raw, 1.82 MB after Draco.
+- Why: the engineer declared RELEASE (Rev A) and asked for the website
+  model to match it. Since the last export the PCB zones were refilled, two
+  graphic rectangles removed and the LGA-16 silkscreen corner marks moved.
+- Files:
+  - `public/models/ao-horizon.glb` (regenerated).
+  - `HANDOFF.md`: export date and size.
+  - Checks: `npm run check` and `npm run build` pass.
+
+## 2026-12-05 T2: four Rev A renders on the Showcase
+
+- What: the "Top render" card is now "Renders", with four KiCad renders of
+  the Rev A board (top, top angled, bottom, bottom angled) and one button per
+  view. "Full size" opens the PNG of the view shown. The old 2026-12-03 top
+  render is removed.
+- Why: the engineer re-rendered the board for the Rev A release, with the
+  bottom side included (the card said "Bottom render follows").
+- Files:
+  - `public/images/Render_AO-Horizon_RevA_{top,top-angle,bottom,bottom-angle}.png`
+    (copies of the engineer's 3000 px PNGs) and `.webp` (1200 px, quality 85,
+    alpha kept; 81 to 138 kB).
+  - `public/images/Render_AO-Horizon_Top_REVA.png` and `.webp` removed.
+  - `src/features/showcase/index.tsx`: `Renders` replaces `TopRender`.
+  - `HANDOFF.md`: Showcase note.
+  - Checks: `npm run build` passes; headless screenshots at 1440 px dark and
+    light and 390 px dark, no page errors, no side scroll.

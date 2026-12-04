@@ -11,13 +11,22 @@ import {
 import { Main } from '@/components/layout/main'
 import { SiteHeader } from '@/components/layout/site-header'
 
-/** KiCad 3D render of the top side; the WebP is a 1200 px copy of the PNG. */
-const topRender = {
-  png: 'images/Render_AO-Horizon_Top_REVA.png',
-  webp: 'images/Render_AO-Horizon_Top_REVA.webp',
-  width: 1200,
-  height: 1200,
-}
+/**
+ * KiCad 3D renders of the Rev A board, transparent background. Each WebP is
+ * a 1200 px copy of the 3000 px PNG that "Full size" opens.
+ */
+const renders = [
+  { id: 'top', label: 'Top', side: 'top side' },
+  { id: 'top-angle', label: 'Top, angled', side: 'top side at an angle' },
+  { id: 'bottom', label: 'Bottom', side: 'bottom side' },
+  {
+    id: 'bottom-angle',
+    label: 'Bottom, angled',
+    side: 'bottom side at an angle',
+  },
+] as const
+const renderFile = (id: string) => `images/Render_AO-Horizon_RevA_${id}`
+const renderSize = 1200
 
 const planned = [
   {
@@ -30,8 +39,16 @@ const planned = [
 
 const model = meta.boardModel
 
+/**
+ * Studio lighting for the 3D board: key, fill and rim lights above, and two
+ * lights below for the bottom side. Made by `npm run env`
+ * (scripts/make-env.ts).
+ */
+const lighting = 'env/studio.hdr'
+
 /** The part of the model-viewer scene-graph API that fixMaterials uses. */
 type ViewerMaterial = {
+  setAlphaMode: (mode: 'OPAQUE' | 'MASK' | 'BLEND') => void
   pbrMetallicRoughness: {
     baseColorFactor: [number, number, number, number]
     setMetallicFactor: (v: number) => void
@@ -44,6 +61,11 @@ type ViewerMaterial = {
  * material as rough metal (metallic 1, roughness 1), and the board, chips and
  * plastics all look grey and flat. Sort the materials by colour and give
  * each kind a plausible finish. The GLB file itself is not changed.
+ *
+ * KiCad also exports the silkscreen as translucent, like the solder mask.
+ * Two blended layers are drawn in an order that changes with the view, so
+ * from some angles the mask covered the silk and the text vanished. Silk ink
+ * is opaque, so draw it opaque; the mask stays translucent over the copper.
  */
 function fixMaterials(materials: ViewerMaterial[]) {
   // [metallic, roughness] per kind
@@ -65,6 +87,7 @@ function fixMaterials(materials: ViewerMaterial[]) {
     else if (a < 1 && min > 0.8) kind = 'silk'
     else if (sat > 0.45 && r > 0.6 && g > 0.35 && b < 0.45) kind = 'gold'
     else if (sat < 0.15 && max > 0.55 && max < 0.72) kind = 'tin'
+    if (kind === 'silk') m.setAlphaMode('OPAQUE')
     pbr.setMetallicFactor(finish[kind][0])
     pbr.setRoughnessFactor(finish[kind][1])
   }
@@ -83,7 +106,7 @@ export function Showcase() {
         </div>
         {model ? <BoardViewer /> : <NoModel />}
         <div className='grid gap-4 md:grid-cols-2'>
-          <TopRender />
+          <Renders />
           {planned.map((p) => (
             <Card key={p.title} className='border-dashed'>
               <CardHeader>
@@ -182,12 +205,14 @@ function BoardViewer() {
             alt='AeroOptix-Horizon flight controller PCB, 3D model from KiCad'
             camera-controls
             camera-orbit='30deg 55deg auto'
+            min-camera-orbit='auto 0deg auto'
+            max-camera-orbit='auto 180deg auto'
             touch-action='pan-y'
             interaction-prompt='none'
             shadow-intensity='1'
             shadow-softness='0.5'
             exposure='1'
-            environment-image='legacy'
+            environment-image={`${import.meta.env.BASE_URL}${lighting}`}
             tone-mapping='neutral'
             style={{ width: '100%', height: '100%', background: 'transparent' }}
           />
@@ -206,21 +231,24 @@ function BoardViewer() {
   )
 }
 
-function TopRender() {
+function Renders() {
   const base = import.meta.env.BASE_URL
+  const [view, setView] = useState<(typeof renders)[number]['id']>('top')
+  const r = renders.find((x) => x.id === view) ?? renders[0]
+  const file = `${base}${renderFile(r.id)}`
   return (
     <Card className='gap-3 overflow-hidden'>
       <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-2'>
         <div className='space-y-1'>
           <CardTitle className='flex items-center gap-2 text-base'>
-            <Image className='size-4 text-primary' /> Top render
+            <Image className='size-4 text-primary' /> Renders
           </CardTitle>
           <CardDescription>
-            Board {meta.boardRevision}, rendered in KiCad. Bottom render follows.
+            Board {meta.boardRevision}, rendered in KiCad.
           </CardDescription>
         </div>
         <a
-          href={`${base}${topRender.png}`}
+          href={`${file}.png`}
           target='_blank'
           rel='noreferrer'
           className='inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs hover:border-primary/60 hover:text-primary'
@@ -228,13 +256,31 @@ function TopRender() {
           <Download className='size-3.5' /> Full size
         </a>
       </CardHeader>
-      <CardContent className='px-0'>
+      <CardContent className='space-y-3 px-0'>
+        <div
+          role='group'
+          aria-label='Render view'
+          className='flex flex-wrap gap-1.5 px-6'
+        >
+          {renders.map((x) => (
+            <button
+              key={x.id}
+              type='button'
+              aria-pressed={x.id === view}
+              onClick={() => setView(x.id)}
+              className='rounded-md border px-2 py-0.5 text-xs hover:border-primary/60 hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary/15 aria-pressed:text-primary'
+            >
+              {x.label}
+            </button>
+          ))}
+        </div>
         <img
-          src={`${base}${topRender.webp}`}
-          width={topRender.width}
-          height={topRender.height}
+          key={r.id}
+          src={`${file}.webp`}
+          width={renderSize}
+          height={renderSize}
           loading='lazy'
-          alt='AeroOptix-Horizon flight controller PCB, top side, KiCad 3D render'
+          alt={`AeroOptix-Horizon flight controller PCB, ${r.side}, KiCad 3D render`}
           className='h-auto w-full'
         />
       </CardContent>
