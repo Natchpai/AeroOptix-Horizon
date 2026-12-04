@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.8,
-          "height": 1.27,
-          "width": 2.54
+          "drill": 0.0,
+          "height": 0.35,
+          "width": 0.425
         },
         "silk_line_width": 0.15,
         "silk_text_italic": false,
@@ -95,55 +95,47 @@
         ],
         [
           "lib_footprint_mismatch|118700000|134800000|4fc0852e-f145-4565-af64-b4298b43e5bc|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|118700000|75200000|2607d5e0-c693-402e-94a1-7a9669c66504|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|118990000|106600000|345e2aef-9897-4e93-b1c0-f63f202d8de0|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|127700000|136020000|a4ef37b6-3bff-4a44-ab4b-36379df53c7f|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|134530000|136050000|a7f6d9c5-3e4d-406e-bce5-47c9557e2b27|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
-        ],
-        [
-          "lib_footprint_mismatch|144210000|114800000|54b987b6-c04c-4ff0-a8bd-5b7a66c7e02c|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|148540000|136050000|474d0b03-8eaf-4c43-8d74-324a536c38b9|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|159220000|136020000|cc432a12-b7f1-411d-a259-f96220289afa|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|166037500|136050000|c86c17e2-13ca-44f7-b84e-014765e69695|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
-        ],
-        [
-          "lib_footprint_mismatch|174625000|101200000|4ed5dbe2-ae21-4088-b840-b398ad5f7fe3|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|178300000|134800000|206c6e94-870e-44e1-9029-a551c3a305bf|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|178300000|85400000|35865e04-655e-47b7-9853-b0f140ca2101|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "lib_footprint_mismatch|181955000|125860000|2e70e6bd-a2c7-4707-9657-a1d707db5b46|00000000-0000-0000-0000-000000000000",
-          "remove unuse pads"
+          ""
         ],
         [
           "silk_overlap|161436136|78014778|55521964-b3fc-4d5f-9238-4ef8e2516f12|89b2190f-aeab-42a3-b850-57a400f3cd42",
@@ -152,10 +144,6 @@
         [
           "silk_overlap|177234869|121300000|815e1c41-ef5f-4a81-aa1c-e990465449b1|ba06e887-0247-49dd-bcac-aadf2d35449d",
           "slik label"
-        ],
-        [
-          "text_thickness|134500000|108600000|22652ef5-5652-4439-b642-9fa4657f65a0|00000000-0000-0000-0000-000000000000",
-          "text label"
         ],
         [
           "text_thickness|149050000|112500000|5673fd56-05a3-4ed7-9de8-d296c09aaa8a|00000000-0000-0000-0000-000000000000",
@@ -1251,8 +1239,8 @@
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",
-      "sort_asc": true,
-      "sort_field": "${EXCLUDE_FROM_BOM}"
+      "sort_asc": false,
+      "sort_field": "${DNP}"
     },
     "bus_aliases": {
       "AUX_TIM5": [
@@ -1444,10 +1432,10 @@
     "AUTHOR": "NATCHANON THUENTHAM",
     "EX_PAGE": "1",
     "KICAD_VERSION": "KiCad E.D.A 10.0.8",
-    "PCB_DRAWING_DATE": "",
-    "PCB_DRAWING_NAME": "",
-    "PCB_REVIEW_DATE": "",
-    "PCB_REVIEW_NAME": "",
+    "PCB_DRAWING_DATE": "21-Nov-2026",
+    "PCB_DRAWING_NAME": "NATCHANON T.",
+    "PCB_REVIEW_DATE": "04-Dec-2026",
+    "PCB_REVIEW_NAME": "NATCHANON T.",
     "PROJECT_ID": "NP-AO-2601",
     "PROJECT_NAME": "AeroOptix - Horizon",
     "RELEASE_DATE": "Dec-2026",
@@ -1455,7 +1443,7 @@
     "SCH_DRAWING_NAME": "NATCHANON T.",
     "SCH_REVIEW_DATE": "22-Nov-2026",
     "SCH_REVIEW_NAME": "NATCHANON T.",
-    "STATUS": "PRELIMINARY"
+    "STATUS": "CHECK"
   },
   "tuning_profiles": {
     "meta": {
