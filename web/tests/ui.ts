@@ -10,7 +10,7 @@
  * a next-action task chip opens its Checklist row, and an Overview
  * revision chip and a Decisions "Mentioned in" revision chip open their
  * Spec history rows, the Checklist owner chip filters its rows and a gate
- * blocker chip opens its Open items row (OPEN-004 under P3, no closed item
+ * blocker chip opens its Open items row (OPEN-011 under P4, no closed item
  * listed), an unknown ?owner= or ?status= shows a pressed chip that clears
  * it, "Mentioned in" shows a reload note when the notes chunk fails, the
  * Pinout "By peripheral" view lists every H743 pin once and a SPI1 pin click
@@ -581,7 +581,8 @@ async function lightContrast(browser: Browser) {
   const cases: [string, string, string[]][] = [
     ['checklist', 'main span.border', ['OPEN', 'DONE']],
     ['power', 'main span.border', ['ESTIMATED', 'NOT_VERIFIED']],
-    ['power', '[data-sidebar=footer] span', ['PRELIMINARY']],
+    // the declared phase, as the site shows it
+    ['power', '[data-sidebar=footer] span', [generated('meta.json').phase]],
   ]
   for (const [route, selector, words] of cases) {
     const where = `/${route} light contrast`
@@ -831,8 +832,8 @@ async function gateBlockers(browser: Browser) {
   if (JSON.stringify(got) !== JSON.stringify(want))
     fail(where, `shown ${JSON.stringify(got)}, not ${JSON.stringify(want)}`)
   // fixed points, in case the computation above drifts with the page code
-  if (!got.P3?.includes('OPEN-004'))
-    fail(where, `OPEN-004 is not listed under P3: ${JSON.stringify(got.P3)}`)
+  if (!got.P4?.includes('OPEN-011'))
+    fail(where, `OPEN-011 is not listed under P4: ${JSON.stringify(got.P4)}`)
   const closed = new Set(
     ids.filter((s) => s.kind === 'OPEN' && s.closed).map((s) => s.id)
   )
