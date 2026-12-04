@@ -4,12 +4,12 @@
 
 **Flight controller for the AeroOptix Club aircraft, STM32H743 with an STM32F100 IO MCU**
 
-> **Status:** `PRELIMINARY`
+> **Status:** `CHECK`
 > **Board revision:** `A`
 > **Baseline:** `NOT_ESTABLISHED`
 > **KiCad:** `10.0.8`
 
-> **Draft specification (rev 1.04, 2026-12-03): NOT FOR FABRICATION.** Everything below is a design target from the specification, not a verified result. Values not yet decided are shown as `TBD`.
+> **Draft specification (rev 1.05, 2026-12-04): NOT FOR FABRICATION.** Everything below is a design target from the specification, not a verified result. Values not yet decided are shown as `TBD`.
 
 ## Overview
 
@@ -48,7 +48,7 @@ The team website, [natchpai.github.io/AeroOptix-Horizon](https://natchpai.github
 
 ## Project Status
 
-**Current Phase:** `PRELIMINARY`
+**Current Phase:** `CHECK`
 
 | Phase | Description |
 |---|---|
@@ -77,8 +77,8 @@ flowchart LR
     classDef done fill:#15803d,color:#ffffff,stroke:#166534
 
     class A done
-    class B review
-    class C inactive
+    class B done
+    class C review
     class D inactive
 ```
 

@@ -1,9 +1,9 @@
 # AeroOptix-Horizon: Execution Checklist
 
-**Revision:** 0.91
-**Updated:** 2026-12-03
+**Revision:** 0.92
+**Updated:** 2026-12-04
 **Status:** Active execution tracker; not an approval or verification record
-**Requirements authority:** [AO-HORIZON_SPEC_EN.md](AO-HORIZON_SPEC_EN.md) rev 1.04
+**Requirements authority:** [AO-HORIZON_SPEC_EN.md](AO-HORIZON_SPEC_EN.md) rev 1.05
 
 Use the specification for confirmed requirements and decisions. This checklist records the sequence of work and the evidence needed to close each gate. Diagram content is reference material. User-confirmed requirements take precedence. All sensor parts are chosen (DEC-008, DEC-010, DEC-011); their lifecycle and sourcing risks are open.
 
@@ -178,7 +178,7 @@ Open items live in the specification, section 8.2. Each row names its owner and 
 - Close the 5 V Plan B follow-ups (OPEN-041, P3-012); D105 and D106 are on the PCB.
 - Decide the stackup and board rules with the fabricator (OPEN-040, P3-010), and the board outline and mounting (OPEN-009, P3-001).
 - P2 closed 2026-11-21 by the human owner ("Close P2"); the schematic review record is signed. Any schematic change from here needs an ERC re-run; latest `kicad-cli` ERC on the 2026-12-03 14:32 save (TP101 to TP104, U201 Value): 0 errors, 0 warnings.
-- BOM rev-A released and its components ordered, no PCB yet (DEC-129, P3-007 `DONE`). Phase stays PRELIMINARY; PRELIMINARY work is done, next phase not declared (human owner, 2026-12-03).
+- BOM rev-A released and its components ordered, no PCB yet (DEC-129, P3-007 `DONE`). Phase CHECK since 2026-12-04 (human owner: "ok, start check phase"; spec rev 1.05). Next: pick the saved baseline, generate the review documents, run ERC and DRC on it (P3-005), then the release package (P3-009).
 - Labels and the link audit: P3-015. U201 Value fixed to `STM32H743VIT6` (DEC-127, 2026-12-03 14:32 save).
 - Collect the team inputs: ESC data and PWM rate, receiver lead, parts table and team tests (P0-022, OPEN-017, OPEN-034).
 - Software team: HSE bypass, the IST8310 start at 0x0C and the tilt servo PWM rate (P2-005); notes in `AO-HORIZON_SW_NOTES_EN.md` rev 0.3 and `AO-HORIZON_SW_CLOCK_NOTE_EN.md`.

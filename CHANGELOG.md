@@ -311,6 +311,8 @@ Notable changes to this hardware project are documented here.
 - Schematic (2026-12-03 14:32 save, human owner): U201 Value `STM32H743VIT6`; STATUS `CHECKED` on H901 to H904, TP101 to TP104 and TP601 to TP605. ERC (`kicad-cli`): 0 errors, 0 warnings.
 - PCB (2026-12-03 14:30 save, human owner): 17 DRC exclusions added; zone defaults 0.25 mm clearance, 0.15 mm width and spoke. DRC (human owner's report): 0 violations, 0 unconnected.
 - Specification rev 1.04 and checklist rev 0.91 (2026-12-03): DEC-127, DEC-128, DEC-129 (BOM rev-A released, components ordered), DEC-130 (DRC exclusions), DEC-119 (notes), CMP-001, CMP-004, TST-004, OPEN-004, OPEN-023, OPEN-031, REF-04, P3-005, P3-007 (`DONE`), P3-015; phase stays PRELIMINARY; see the change-note.
+- Specification rev 1.05 and checklist rev 0.92 (2026-12-04): hardware phase CHECK, 4.2 sensor sheet review, verdict, next action; see the change-note.
+- Project phase PRELIMINARY to CHECK, declared by the human owner on 2026-12-04 ("ok, start check phase"), after a final `sch-review` of the IMU, barometer and magnetometer sheets (no schematic defect found in that scope). README status, phase record and workflow diagram updated. Not a verification or approval.
 
 ### Fixed
 
