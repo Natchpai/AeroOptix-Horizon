@@ -48,7 +48,7 @@ The team website, [natchpai.github.io/AeroOptix-Horizon](https://natchpai.github
 
 ## Project Status
 
-**Current Phase:** `CHECK`
+**Current Phase:** `RELEASE`
 
 | Phase | Description |
 |---|---|
@@ -78,8 +78,8 @@ flowchart LR
 
     class A done
     class B done
-    class C review
-    class D inactive
+    class C done
+    class D done
 ```
 
 > Slate: not started, Amber: current phase, Green: completed

@@ -138,16 +138,12 @@
           ""
         ],
         [
-          "silk_overlap|161436136|78014778|55521964-b3fc-4d5f-9238-4ef8e2516f12|89b2190f-aeab-42a3-b850-57a400f3cd42",
-          "Text label"
-        ],
-        [
           "silk_overlap|177234869|121300000|815e1c41-ef5f-4a81-aa1c-e990465449b1|ba06e887-0247-49dd-bcac-aadf2d35449d",
-          "slik label"
+          ""
         ],
         [
           "text_thickness|149050000|112500000|5673fd56-05a3-4ed7-9de8-d296c09aaa8a|00000000-0000-0000-0000-000000000000",
-          "text label"
+          ""
         ]
       ],
       "meta": {
@@ -194,7 +190,7 @@
         "pth_inside_courtyard": "error",
         "shorting_items": "error",
         "silk_edge_clearance": "warning",
-        "silk_over_copper": "warning",
+        "silk_over_copper": "error",
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "error",
@@ -1090,7 +1086,7 @@
       "gencad": "",
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "documents/manufacturing/Fabrication/Gerbers/",
       "pos_files": "",
       "specctra_dsn": "",
       "step": "../../web/public/models/ao-horizon.glb",
@@ -1416,10 +1412,6 @@
       "AO-Horizon"
     ],
     [
-      "17665a85-0556-47eb-a9f4-5d108a804d53",
-      "Block Diagram"
-    ],
-    [
       "85f6b8f0-e85e-4d9f-8681-ac148f93be5a",
       "Top"
     ],
@@ -1430,7 +1422,7 @@
   ],
   "text_variables": {
     "AUTHOR": "NATCHANON THUENTHAM",
-    "EX_PAGE": "1",
+    "EX_PAGE": "3",
     "KICAD_VERSION": "KiCad E.D.A 10.0.8",
     "PCB_DRAWING_DATE": "21-Nov-2026",
     "PCB_DRAWING_NAME": "NATCHANON T.",
@@ -1438,12 +1430,12 @@
     "PCB_REVIEW_NAME": "NATCHANON T.",
     "PROJECT_ID": "NP-AO-2601",
     "PROJECT_NAME": "AeroOptix - Horizon",
-    "RELEASE_DATE": "Dec-2026",
+    "RELEASE_DATE": "04-Dec-2026",
     "SCH_DRAWING_DATE": "10-Oct-2026",
     "SCH_DRAWING_NAME": "NATCHANON T.",
     "SCH_REVIEW_DATE": "22-Nov-2026",
     "SCH_REVIEW_NAME": "NATCHANON T.",
-    "STATUS": "CHECK"
+    "STATUS": "RELEASED"
   },
   "tuning_profiles": {
     "meta": {
