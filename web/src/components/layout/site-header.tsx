@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { meta } from '@/data'
+import { fabNote, meta, released } from '@/data'
 import { Badge } from '@/components/ui/badge'
 import { ConfigDrawer } from '@/components/config-drawer'
 import { Search } from '@/components/search'
@@ -35,10 +35,14 @@ export function SiteHeader({ title, pageTitle, fixed }: SiteHeaderProps) {
         // shown only when the content column has room for it (42rem): at
         // 768 px the sidebar leaves too little and the header would scroll
         // the page sideways; the sidebar footer shows the same phase
-        className='hidden border-status-open/50 bg-status-open/10 text-status-open md:@2xl/content:inline-flex'
+        className={
+          released
+            ? 'hidden border-status-decided/50 bg-status-decided/10 text-status-decided md:@2xl/content:inline-flex'
+            : 'hidden border-status-open/50 bg-status-open/10 text-status-open md:@2xl/content:inline-flex'
+        }
         title={meta.specStatus}
       >
-        {meta.phase} · not for fabrication
+        {meta.phase} · {fabNote}
       </Badge>
       <Search placeholder='Search pins, IDs…' />
       <ThemeSwitch />

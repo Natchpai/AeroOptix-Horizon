@@ -3,7 +3,7 @@
  * theme to plain hex (plus opacity), because Inkscape, PowerPoint and Word
  * do not read CSS variables, color-mix() or oklab().
  */
-import { meta } from '@/data'
+import { fabNote, meta } from '@/data'
 
 export type Paint = { hex: string; alpha: number }
 
@@ -89,7 +89,7 @@ export function esc(s: string) {
 /** Footer line: what this is, its source revision and phase. */
 export function footerText(title: string) {
   const date = new Date().toISOString().slice(0, 10)
-  return `${meta.project} · ${title} · spec rev ${meta.specRevision} · ${meta.phase}, not for fabrication · exported ${date}`
+  return `${meta.project} · ${title} · spec rev ${meta.specRevision} · ${meta.phase}, ${fabNote} · exported ${date}`
 }
 
 export function downloadSvg(svg: string, filename: string) {

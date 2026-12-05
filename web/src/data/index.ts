@@ -31,6 +31,13 @@ export const pins = pinsJson as {
 // counts keys differ per gate, so the JSON type does not match Record directly
 export const progress = progressJson as unknown as Progress
 
+/** True once the README phase is RELEASE (declared by the engineer). */
+export const released = meta.phase === 'RELEASE'
+/** Fabrication note shown next to the phase. */
+export const fabNote = released
+  ? `Rev ${meta.boardRevision} for fabrication`
+  : 'not for fabrication'
+
 export const REPO_URL = 'https://github.com/Natchpai/AeroOptix-Horizon'
 
 /** Link to a line in a repo file on GitHub (main branch, plain view). */
