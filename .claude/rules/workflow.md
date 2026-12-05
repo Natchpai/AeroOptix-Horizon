@@ -59,36 +59,53 @@ tag or GitHub release remains a separate, explicitly approved Git action.
   decisions (`DEC-xxx`) and open items (`OPEN-xxx`). Read it before proposing
   a design change. New rows take the next unused ID; an ID is never reused.
 - Its change-note table is the design history: one row per revision, at most
-  one open revision per commit (see `progress-update`).
+  one open revision per pull request (see `progress-update`).
 - The **checklist** holds gates (P0 to Pn) and tasks (`Pn-xxx`). Each open
   item in the spec names the active task that closes it. A task cell holds
   the statement, the current state and `Left:`; history goes to the spec
   change-note.
-- Other records (power budget, pin allocation, selection notes) own their
+- Other live records (power budget, pin allocation) own their
   values and cite spec IDs, nets and pins. Reference designators live in the
   spec and the generated `schematic-state.md`, so a part swap or
   re-annotation does not make other records stale. The README and CHANGELOG point to spec IDs and
   revisions; they do not copy decision or open-item text.
 
+## Keep records lean
+Every record costs a review later. Write the smallest record that keeps the
+design traceable.
+- **Decision (`DEC`).** Only for a choice a later change could break: a
+  part, a value or rating, a topology, an interface or a layout rule. Quote
+  the human. "Fine as drawn" or "accepted" on a detail is not a DEC: write it
+  as one clause in the task it closes, or leave it to the commit message.
+- **Open item (`OPEN`).** Only when it blocks a gate (fab order, release,
+  bring-up). A drawn but undecided detail that blocks nothing gets no record;
+  the schematic is its record. A question for the team goes to the
+  team-messages file, not the spec.
+- **Spec revision.** One per pull request, not per decision or commit (the
+  open-revision rule in `progress-update`). A change-note row lists the IDs
+  and what changed in at most two sentences; the quote stays in the DEC row.
+- **Notes and studies** (selection, sourcing, review answers, team notes) go
+  to `archive/` next to the spec when they are done: frozen, not updated, and
+  not a source for current values.
+- **Questions.** Ask only what blocks the next step: at most 3 per task, at
+  the end, in one AskUserQuestion call. List the rest in the report.
+
 ## Doc cycle
-1. The human decides; Claude records only what the human stated (quoted) as a
-   decision, and what is drawn but not decided as "drawn, not decided" with
-   an open item. A stated decision goes into the spec and checklist right
-   away (the `light` scope).
-2. `/progress-update light` after decisions or drawing changes in DRAFT or
-   PRELIMINARY (spec and checklist only).
-3. `/progress-update sync` before a commit (design records, README, one
-   CHANGELOG pointer line per spec revision). In CHECK and RELEASE, run full
-   mode.
+1. The human decides; Claude records what the human stated (quoted), following
+   Keep records lean.
+2. `/progress-update` after decisions or drawing changes: spec, checklist and
+   only the records that own a changed value.
+3. Before a PR, `hw-docs` adds one CHANGELOG line for the spec revision and
+   syncs the README when a top item changed.
 4. Commit on the working branch and open a PR to the default branch, each Git
    step with the human's approval.
 
 ## Change size
 When the human says they edited the schematic, and before any doc update,
 get the change tier first (`progress_preflight.py --tier-only`, or
-`sch-inspect diff`) and do only that tier's work: 0 nothing until the commit
-(one CHANGELOG line), 1 the rows that state a changed value, 2 the changed
-parts and nets with ERC, 3 (a stated decision) the full doc cycle. Do more
+`sch-inspect diff`) and do only that tier's work: 0 nothing, 1 the rows that
+state a changed value, 2 the changed parts and nets with ERC, 3 (a stated
+decision) the doc cycle. Do more
 only when the human asks. The tier table is in `progress-update`.
 
 ## Team messages (optional)
@@ -103,6 +120,7 @@ removed.
 When an item is `NOT_VERIFIED` or "not checked" and an allowed source can
 settle it (saved design files, an existing NotebookLM notebook, an official
 manufacturer or distributor product page), run the check instead of only
-reporting it as open, then offer to record the result. Still ask first where
+reporting it as open. Record the result only when it changes a value in a
+record or closes an open item; otherwise give it in the reply. Still ask first where
 a rule needs approval (adding a NotebookLM source, a design change), and leave
 design choices, such as accepting a margin, to the human.

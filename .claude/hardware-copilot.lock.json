@@ -1,8 +1,8 @@
 {
   "source": "Hardware-Copilot",
-  "ref": "v4.3.0",
-  "commit": "fda914ba3f70b30c17d2fdf7bd0a396fa33dcb92",
-  "version": "4.3.0",
+  "ref": "v4.4.0",
+  "commit": "b6d27c27d6d1dd3fa1faa01351e2689567035d8a",
+  "version": "4.4.0",
   "exclude": [
     "skills/git-workflow"
   ],
@@ -13,7 +13,7 @@
     ".claude/rules/git-workflow.md": "9ba152ea92a1e6afb8b800ba251965850afe4229d574684b1422e61f20c4c71c",
     ".claude/rules/notebooklm.md": "877b2cd1c86706addc8d3f64839bc552f266a8ceedf9f632f3a2be3f90f4119d",
     ".claude/rules/pdf.md": "825a9056f9f1ed8a4df18e1a32d17db4a7d29256b95e9524c19f1d0d44caa68d",
-    ".claude/rules/workflow.md": "909bc501b250f9cc8e78dd5410286b60b02e994aa4715daed51933bfd7bd17e6",
+    ".claude/rules/workflow.md": "9516b87d64cfd9a245ad91625d6976afd4c69e3305570b4e807beca792da8176",
     ".claude/skills/component-check/SKILL.md": "f13f48d2f8e8283d97de59516f569dd9002fc05f4fe9cf2bebf41a8687ca7913",
     ".claude/skills/component-select/SKILL.md": "ff502ca2dc1185676a2768c4626a105481cb4791f068475c7268e95fcee9828a",
     ".claude/skills/debug-assist/SKILL.md": "7718c0ad0b528bc7312df3bd413ec89f9f1cb99df06911070cb33252e4610d7e",
@@ -37,7 +37,7 @@
     ".claude/skills/pcb-inspect/tests/test_query_pcb.py": "34386a4eebb4c099c2417a9a3130370780727b661bd2ad4ca7edee88197295b0",
     ".claude/skills/pcb-inspect/tests/test_query_pcb_golden.py": "3fbf58c74e41ca3b494a9f354bf618a1ddcb5e47b3e6aa41a11325505e8d0a87",
     ".claude/skills/pcb-review/SKILL.md": "a13dce6a206837695fd08128faaf50217abedda88d9e279964f32907ed136b69",
-    ".claude/skills/progress-update/SKILL.md": "e8ce95a4bcb066bdf9787636dc2e7b93f9514830f208ecbc45adfc75d616bb75",
+    ".claude/skills/progress-update/SKILL.md": "e2e7ff63371922a234b310e8a7ef59285918747c8c6067fd04f8f5e60616eacc",
     ".claude/skills/progress-update/scripts/list_symbols.py": "b57fd2c2eb14348ffe12ad4f55cd6b9aab509f0d115e7eaed0ef5c325501c869",
     ".claude/skills/progress-update/scripts/progress_preflight.py": "829a877d4995ea1fcd79fd1263aa9aeac504f610f1bdf4ab452daa4de06020f9",
     ".claude/skills/progress-update/scripts/register.py": "e6363f4b48a865a02eacc214ae3d429835011088a3f0f6a44d1e49c46aef1190",
