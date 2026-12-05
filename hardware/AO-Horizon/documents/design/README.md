@@ -22,6 +22,7 @@ These are kept up to date.
 | File | Content |
 | ---- | ------- |
 | `AO-HORIZON_SPEC_HISTORY_EN.md` | Spec change notes 0.1 to 0.99 and the full text of closed open items, moved out of the spec on 2026-12-05. |
+| `AO-HORIZON_CHECKLIST_P0-P3_EN.md` | DONE and N/A task rows of the closed gates P0 to P3, moved out of the checklist on 2026-12-05. |
 | `AO-HORIZON_IMU_SELECTION_EN.md` | ICM-45686 selection (DEC-008, DEC-009, DEC-043). |
 | `AO-HORIZON_BARO_MAG_SELECTION_EN.md` | ICP-20100, BMP581 and IST8310 selection (DEC-010, DEC-011, DEC-043). |
 | `AO-HORIZON_H7_MCU_SOURCING_EN.md` | STM32H743VI price and stock snapshot, 2026-10-16. |
