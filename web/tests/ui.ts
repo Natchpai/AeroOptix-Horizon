@@ -381,7 +381,7 @@ async function openRowTopAligned(browser: Browser) {
   for (const route of [
     'decisions?id=DEC-050',
     'open?id=OPEN-023',
-    'checklist?id=P3-007',
+    'checklist?id=P4-002',
     'history?rev=0.86',
     'trace?id=IF-010',
     `bom?id=${bomRefs().bom.rows[0].refs[0]}`,
@@ -1010,12 +1010,12 @@ async function unknownIdNotice(browser: Browser) {
     ['history?rev=9.99', '9.99'],
     ['decisions?id=DEC-050', ''],
     ['open?id=OPEN-023', ''],
-    ['checklist?id=P3-007', ''],
+    ['checklist?id=P4-002', ''],
     ['trace?id=PWR-011', ''],
     ['history?rev=%220.10%22', ''],
     ['decisions?id=DEC-050&q=zzzz', ''],
     ['open?id=OPEN-001&q=zzzz', ''],
-    ['checklist?id=P3-007&status=WAITING&owner=Nobody&q=zzzz', ''],
+    ['checklist?id=P4-002&status=WAITING&owner=Nobody&q=zzzz', ''],
     ['trace?id=PWR-011&kind=IF&flag=task&q=zzzz', ''],
     ['history?rev=%220.10%22&q=zzzz', ''],
   ]) {
@@ -1463,7 +1463,7 @@ async function main() {
         'open?id=OPEN-023',
         'open?closed=true',
         'checklist',
-        'checklist?id=P3-007',
+        'checklist?id=P4-002',
         'checklist?gate=P3&status=OPEN',
         'checklist?owner=Software',
         'history',
@@ -1499,7 +1499,7 @@ async function main() {
     await searchOpensRow(browser, 'OPEN-023', '/open')
     await searchOpensRow(browser, 'OPEN-001', '/open')
     await searchOpensRow(browser, 'PWR-011', '/trace')
-    await searchOpensRow(browser, 'P3-007', '/checklist', 'Checklist tasks')
+    await searchOpensRow(browser, 'P4-002', '/checklist', 'Checklist tasks')
     // 0.10 and 0.1 both exist; the result must open 0.10
     await searchOpensRow(
       browser,
@@ -1592,7 +1592,7 @@ async function main() {
         'open?id=OPEN-023',
         'open?closed=true&id=OPEN-001',
         'checklist',
-        'checklist?id=P3-007',
+        'checklist?id=P4-002',
         'history?rev=0.86',
         'trace',
         'trace?id=IF-010',

@@ -1,14 +1,3 @@
----
-name: sch-review
-description: >-
-  Reviews an electronic schematic or a focused circuit block for engineering
-  correctness, risks, missing protection, component suitability and design
-  assumptions. Use when the user asks for a schematic review, a circuit design
-  check, a power or signal-path review, or an assessment of a KiCad schematic
-  before PCB layout. Not for looking up schematic data only.
-argument-hint: "[sheet | subsystem | reference | concern]"
----
-
 # Schematic Engineering Review
 
 Review the **engineering design**, not just the schematic's structure. Pick the
@@ -38,25 +27,6 @@ manufacturer or device checklist.
 - ERC, simulation, lab measurement, PCB checks and formal release are separate
   activities. Recommend them where needed and say they were not performed.
 
-## Evidence baseline
-
-- Label each significant claim `VERIFIED` (named evidence: CAD data, a
-  calculation or an official source), `ASSUMED` (assumption stated),
-  `ESTIMATED` (method and margin stated) or `NOT_VERIFIED` (evidence missing
-  or check not run).
-- Schematic and PCB PDFs are not read, by any tool. Project report PDFs may
-  be read.
-- Datasheet values come from the user, official manufacturer web pages, or
-  NotebookLM answers with cited text. Query an existing notebook without
-  asking. Adding a source or creating a notebook uploads a file and needs the
-  user's approval. A datasheet PDF is read directly only after the user
-  approves that file, citing file, revision, page and table. With no source,
-  the value is `NOT_VERIFIED`.
-- KiCad design and library files are read-only. Propose changes; do not apply
-  them.
-- If the project has `.claude/rules/engineering.md` and `pdf.md`, follow them;
-  they are the full policy.
-
 ## Workflow
 
 1. **Scope the review.** The block's intended function, its known operating
@@ -64,7 +34,7 @@ manufacturer or device checklist.
    project-wide sweep. Ask for a missing constraint only if going on without it
    would mislead; otherwise state the assumption.
    Look for the project's specification or requirements record (for example
-   the output of `hardware-specification`). If there is one, read the entries
+   the output of `hw-plan spec`). If there is one, read the entries
    for the block in scope and cite the requirement, decision or open-item ID
    (for example `PWR-001`) in each finding it relates to. If there is none,
    the operating range is `ASSUMED`; state it in the report.
@@ -142,10 +112,10 @@ proven faults.
   `bus` results are not full KiCad netlist or ERC parity. Use `bus` to trace
   bus members across sheets. Respect its limits on bus-to-bus entries,
   inherited symbols, hidden connectivity and ambiguous instances.
-- `eng-calc`: auditable equations, units, tolerances and worst cases.
-- `component-check`: datasheet and physical mapping of a chosen device.
-- `component-select` and `stock-select`: alternatives and sourcing.
-- `design-assist`: architecture alternatives when the review raises a basic
+- `hw-assist calc`: auditable equations, units, tolerances and worst cases.
+- `parts check`: datasheet and physical mapping of a chosen device.
+- `parts select` and `parts stock`: alternatives and sourcing.
+- `hw-assist design`: architecture alternatives when the review raises a basic
   design-choice question.
 
 These help if installed. If one is missing, do the step directly under the

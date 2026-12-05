@@ -1,36 +1,6 @@
----
-name: hardware-specification
-description: >-
-  Gathers, refines and documents hardware and PCB requirements with beginner
-  and general specification templates. Use when the user asks to collect
-  stakeholder needs, draft or update a hardware specification, turn beginner
-  requirements into an engineering spec, or analyze requirements and PCB
-  constraints. Not for task tracking.
-argument-hint: "beginner | general | translate | update"
----
-
 # Hardware Specification
 
 Turn what the user knows into a specification, one step at a time, using only confirmed information.
-
-## Evidence baseline
-
-- Label each significant claim `VERIFIED` (named evidence: CAD data, a
-  calculation or an official source), `ASSUMED` (assumption stated),
-  `ESTIMATED` (method and margin stated) or `NOT_VERIFIED` (evidence missing
-  or check not run).
-- Schematic and PCB PDFs are not read, by any tool. Project report PDFs may
-  be read.
-- Datasheet values come from the user, official manufacturer web pages, or
-  NotebookLM answers with cited text. Query an existing notebook without
-  asking. Adding a source or creating a notebook uploads a file and needs the
-  user's approval. A datasheet PDF is read directly only after the user
-  approves that file, citing file, revision, page and table. With no source,
-  the value is `NOT_VERIFIED`.
-- KiCad design and library files are read-only. Propose changes; do not apply
-  them.
-- If the project has `.claude/rules/engineering.md` and `pdf.md`, follow them;
-  they are the full policy.
 
 ## Templates
 
@@ -41,7 +11,7 @@ Load only the template the mode needs; load both only to translate or compare. A
 
 ## Modes
 
-Pick the mode from `$ARGUMENTS` or the request. If unclear, ask.
+Pick the mode from the arguments or the request. If unclear, ask.
 
 - **Beginner:** collect intended use, functions, operating environment, available power, interfaces, size, quantity, budget and constraints in plain language. Accept unknown answers.
 - **General:** write measurable functional, electrical, interface, PCB, mechanical and manufacturing requirements from confirmed information.
@@ -101,4 +71,4 @@ Pick the mode from `$ARGUMENTS` or the request. If unclear, ask.
 
 - Suggested names: `HARDWARE_BRIEF.md` (beginner stakeholder requirements) and `HARDWARE_SPEC.md` (general engineering specification). An existing project name wins.
 - Report the file written, the sections added or changed, and the open `TBD` items and conflicts.
-- Optional companion: `hardware-checklist`, if installed, tracks work and evidence against the specification.
+- Optional companion: `hw-plan checklist`, if installed, tracks work and evidence against the specification.

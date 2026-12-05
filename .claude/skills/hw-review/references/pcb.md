@@ -1,13 +1,3 @@
----
-name: pcb-review
-description: >-
-  Reviews a KiCad PCB layout, read-only and evidence-based. Use when the user
-  asks to assess layout risks, placement, routing, power, thermal,
-  signal-integrity or manufacturability concerns in a PCB design. Not for
-  looking up layout data only.
-argument-hint: "[board, area, net, reference, or review concern]"
----
-
 # PCB Layout Review
 
 Review the requested scope as an engineering assessment, not an approval or a
@@ -48,32 +38,13 @@ Use schematic connectivity or circuit intent when it is needed to read the PCB
 evidence. PCB net assignments alone do not show the intended electrical
 behavior.
 
-## Evidence baseline
-
-- Label each significant claim `VERIFIED` (named evidence: CAD data, a
-  calculation or an official source), `ASSUMED` (assumption stated),
-  `ESTIMATED` (method and margin stated) or `NOT_VERIFIED` (evidence missing
-  or check not run).
-- Schematic and PCB PDFs are not read, by any tool. Project report PDFs may
-  be read.
-- Datasheet values come from the user, official manufacturer web pages, or
-  NotebookLM answers with cited text. Query an existing notebook without
-  asking. Adding a source or creating a notebook uploads a file and needs the
-  user's approval. A datasheet PDF is read directly only after the user
-  approves that file, citing file, revision, page and table. With no source,
-  the value is `NOT_VERIFIED`.
-- KiCad design and library files are read-only. Propose changes; do not apply
-  them.
-- If the project has `.claude/rules/engineering.md` and `pdf.md`, follow them;
-  they are the full policy.
-
 ## Optional companions
 
 - `pcb-inspect`: targeted saved-board queries.
 - `sch-inspect`: schematic connectivity and circuit intent.
-- `component-check`: exact part, package, pinout and layout guidance.
-- `eng-calc`: calculations with a stated model.
-- `design-assist`: alternatives and design-level trade-offs.
+- `parts check`: exact part, package, pinout and layout guidance.
+- `hw-assist calc`: calculations with a stated model.
+- `hw-assist design`: alternatives and design-level trade-offs.
 
 These help if installed. If one is missing, do the step directly under the
 same evidence rules, or mark the dependent check `NOT_VERIFIED`. Call a

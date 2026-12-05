@@ -1,14 +1,3 @@
----
-name: design-assist
-description: >-
-  Designs or improves electronic hardware from functional requirements to
-  architecture and circuit-level trade-offs. Use when the user asks how to
-  design a circuit or subsystem, compare design approaches, choose a topology
-  or interface, or review design assumptions before parts are chosen. Not for
-  picking a specific part.
-argument-hint: "[design objective | subsystem | requirements]"
----
-
 # Hardware Design Assistance
 
 Help the engineer reach a design approach they can defend, starting from the
@@ -30,25 +19,6 @@ device or topology to use**.
   page, not whole projects or catalogs.
 - Stay in the scope the user asked for. Early design help does not start a
   schematic review, PCB review, purchase or documentation task.
-
-## Evidence baseline
-
-- Label each significant claim `VERIFIED` (named evidence: CAD data, a
-  calculation or an official source), `ASSUMED` (assumption stated),
-  `ESTIMATED` (method and margin stated) or `NOT_VERIFIED` (evidence missing
-  or check not run).
-- Schematic and PCB PDFs are not read, by any tool. Project report PDFs may
-  be read.
-- Datasheet values come from the user, official manufacturer web pages, or
-  NotebookLM answers with cited text. Query an existing notebook without
-  asking. Adding a source or creating a notebook uploads a file and needs the
-  user's approval. A datasheet PDF is read directly only after the user
-  approves that file, citing file, revision, page and table. With no source,
-  the value is `NOT_VERIFIED`.
-- KiCad design and library files are read-only. Propose changes; do not apply
-  them.
-- If the project has `.claude/rules/engineering.md` and `pdf.md`, follow them;
-  they are the full policy.
 
 ## Workflow
 
@@ -79,15 +49,15 @@ device or topology to use**.
 
 ## Optional companions
 
-- `component-select`: candidate devices for the chosen approach. Keep part
+- `parts select`: candidate devices for the chosen approach. Keep part
   catalogs out of this skill.
-- `stock-select`: when sourcing, price, quantity or JLCPCB assembly is a
+- `parts stock`: when sourcing, price, quantity or JLCPCB assembly is a
   constraint. Stock is not design fit.
-- `component-check`: verify a chosen MPN, package, pin mapping and integration
+- `parts check`: verify a chosen MPN, package, pin mapping and integration
   needs.
 - `sch-inspect`: targeted schematic evidence; its connectivity results are
   scoped and may be `NOT_VERIFIED`.
-- `eng-calc`: auditable calculations, worst cases and tolerances.
+- `hw-assist calc`: auditable calculations, worst cases and tolerances.
 
 These help if installed. If one is missing, do the step directly under the
 same evidence rules, or mark the dependent check `NOT_VERIFIED`.

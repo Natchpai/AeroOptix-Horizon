@@ -1,15 +1,3 @@
----
-name: component-select
-description: >-
-  Finds and shortlists electronic parts by engineering fit: requirements,
-  operating conditions, trade-offs and availability, and builds a spec
-  comparison table of candidates, one column per part number. Use when the
-  user asks to choose an IC or component, find alternatives or a replacement
-  for an obsolete part, decide which candidate fits a circuit best, or wants a
-  spec comparison table. Not for supplier stock and price.
-argument-hint: "[requirements | function | existing MPN] | table <MPN> [<MPN> ...] | table add <MPN>"
----
-
 # Component Selection
 
 Help the engineer reach a part choice they can defend. **Search broadly;
@@ -33,25 +21,6 @@ preferred parts.
   missing.
 - Return a ranked shortlist, not an open-ended catalog.
 - Read only the documentation sections the current decision needs.
-
-## Evidence baseline
-
-- Label each significant claim `VERIFIED` (named evidence: CAD data, a
-  calculation or an official source), `ASSUMED` (assumption stated),
-  `ESTIMATED` (method and margin stated) or `NOT_VERIFIED` (evidence missing
-  or check not run).
-- Schematic and PCB PDFs are not read, by any tool. Project report PDFs may
-  be read.
-- Datasheet values come from the user, official manufacturer web pages, or
-  NotebookLM answers with cited text. Query an existing notebook without
-  asking. Adding a source or creating a notebook uploads a file and needs the
-  user's approval. A datasheet PDF is read directly only after the user
-  approves that file, citing file, revision, page and table. With no source,
-  the value is `NOT_VERIFIED`.
-- KiCad design and library files are read-only. Propose changes; do not apply
-  them.
-- If the project has `.claude/rules/engineering.md` and `pdf.md`, follow them;
-  they are the full policy.
 
 ## Workflow
 
@@ -88,12 +57,12 @@ preferred parts.
 
 ## Optional companions
 
-- `stock-select`: when supplier stock, price or JLCPCB assembly decides between
+- `parts stock`: when supplier stock, price or JLCPCB assembly decides between
   survivors. Stock never overrides an engineering constraint.
-- `component-check`: deep check of a chosen MPN, symbol and pinout, footprint
+- `parts check`: deep check of a chosen MPN, symbol and pinout, footprint
   and package, BOM entry, or substitution.
 - `sch-inspect`: targeted as-designed schematic evidence.
-- `eng-calc`: sizing, stress, thermal and tolerance checks.
+- `hw-assist calc`: sizing, stress, thermal and tolerance checks.
 
 These help if installed. If one is missing, do the step directly under the
 same evidence rules, or mark the dependent check `NOT_VERIFIED`.
@@ -149,7 +118,7 @@ operating temperature, the key performance numbers, and driver or software
 support when it applies; add the project's spec rows (`SEN-*`, `PWR-*`) that
 apply, and reuse an existing table's rows. Adding a part adds a column and
 leaves the others unchanged. End with the `NOT_VERIFIED` cells and how to
-close them. Price and stock go in `stock-select` table mode, same column order.
+close them. Price and stock go in `parts table stock`, same column order.
 
 ```text
 | Parameter      | <MPN 1> | <MPN 2> | (new P/N) |

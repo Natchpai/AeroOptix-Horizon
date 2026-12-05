@@ -394,6 +394,13 @@ def check_docs(repo: Path, since: str, mds: list[str], untracked: set, spec: Pat
     defined = set()
     if spec and spec.exists():
         defined = register.records(spec.read_text(encoding="utf-8"), open_prefix).ids()
+    # Rows moved to archive/ next to the spec stay defined, so citing a closed
+    # item is not an undefined_id (workflow.md "Closed rows"). They add IDs,
+    # not prefixes: archived task tables must not turn task IDs into spec IDs.
+    archived = set()
+    if spec and spec.exists():
+        for old in sorted((spec.parent / "archive").glob("*.md")):
+            archived |= register.records(old.read_text(encoding="utf-8"), open_prefix).ids()
     if id_prefixes:
         prefixes = sorted(id_prefixes)
     else:
@@ -404,7 +411,7 @@ def check_docs(repo: Path, since: str, mds: list[str], untracked: set, spec: Pat
             pre, _, n = i.partition("-")
             num[pre].append(n)
         prefixes = sorted(k for k, ns in num.items() if any(len(n) <= 3 or n.startswith("0") for n in ns))
-    defined = {i for i in defined if i.split("-")[0] in prefixes}
+    defined = {i for i in defined | archived if i.split("-")[0] in prefixes}
     id_re = re.compile(rf"\b(?:{'|'.join(map(re.escape, prefixes))})-\d+\b") if prefixes else None
     undefined, broken = set(), []
     for p in mds:
