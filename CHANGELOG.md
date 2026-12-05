@@ -4,7 +4,7 @@ Notable changes to this hardware project are documented here.
 
 ## [Unreleased]
 
-## [Rev A] - 2026-12-04
+## [Rev A] - 2026-12-05
 
 ### Added
 
