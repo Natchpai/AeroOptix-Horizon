@@ -254,7 +254,7 @@
 		)
 		(uuid "89047bba-fd9d-4963-bf89-088dee3a057c")
 	)
-	(text "D"
+	(text "C"
 		(exclude_from_sim no)
 		(at 44.45 175.26 0)
 		(effects
@@ -346,7 +346,7 @@
 				(color 0 0 0 1)
 			)
 			(justify left)
-			(href "#C")
+			(href "#B")
 		)
 		(uuid "a32de757-af7f-475e-b60c-c71e38081270")
 	)
@@ -374,7 +374,7 @@
 				(color 0 0 0 1)
 			)
 			(justify left)
-			(href "#E")
+			(href "#C")
 		)
 		(uuid "acafa2f2-7594-4d52-bfa3-d1a2171290b6")
 	)

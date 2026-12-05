@@ -9,12 +9,12 @@
 		(comment 1 "Revision History")
 	)
 	(lib_symbols)
-	(text "Rev A: in work, not released. Full design history: AO-HORIZON_SPEC_EN.md section 9 and CHANGELOG.md."
+	(text "Rev A: released for fabrication 2026-12-05. Full design history: AO-HORIZON_SPEC_EN.md section 9 and CHANGELOG.md."
 		(exclude_from_sim no)
-		(at 33.02 92.71 0)
+		(at 33.02 127.254 0)
 		(effects
 			(font
-				(face "Century Gothic")
+				(face "Arial")
 				(size 1.524 1.524)
 				(italic yes)
 			)
@@ -53,7 +53,9 @@
 			)
 		)
 		(column_widths 15.24 27.94 228.6 30.48 25.4 25.4)
-		(row_heights 5.08 4.318 4.318 4.318 4.318 4.318 4.318 4.318 4.318 4.318)
+		(row_heights 5.08 4.318 4.318 4.318 4.318 4.318 4.318 4.318 4.318 4.318
+			4.318 4.318 4.318 4.318 4.318 4.318 4.318 4.318
+		)
 		(uuid "73559bbf-f369-4c8e-ab4e-62aa0a9ea33f")
 		(cells
 			(table_cell "REV"
@@ -68,7 +70,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.778 1.778)
 						(bold yes)
 					)
@@ -88,7 +90,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.778 1.778)
 						(bold yes)
 					)
@@ -108,7 +110,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.778 1.778)
 						(bold yes)
 					)
@@ -128,7 +130,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.778 1.778)
 						(bold yes)
 					)
@@ -148,7 +150,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.778 1.778)
 						(bold yes)
 					)
@@ -168,7 +170,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.778 1.778)
 						(bold yes)
 					)
@@ -187,7 +189,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -205,7 +207,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -223,7 +225,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -241,7 +243,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -259,7 +261,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -277,7 +279,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -295,7 +297,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -313,7 +315,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -331,7 +333,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -349,7 +351,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -367,7 +369,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -385,7 +387,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -403,7 +405,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -421,7 +423,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -439,7 +441,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -457,7 +459,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -475,7 +477,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -493,7 +495,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -511,7 +513,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -529,7 +531,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -547,7 +549,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -565,7 +567,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -583,7 +585,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -601,7 +603,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -619,7 +621,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -637,7 +639,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -655,7 +657,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -673,7 +675,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -691,7 +693,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -709,7 +711,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -727,7 +729,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -745,7 +747,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -763,7 +765,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -781,7 +783,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -799,7 +801,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -817,7 +819,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -835,7 +837,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -853,7 +855,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -871,7 +873,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -889,7 +891,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -907,7 +909,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -925,7 +927,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -943,7 +945,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -961,7 +963,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -979,7 +981,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -997,7 +999,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -1015,7 +1017,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -1033,7 +1035,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -1051,7 +1053,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -1069,7 +1071,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -1087,7 +1089,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -1105,7 +1107,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -1123,7 +1125,7 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
@@ -1141,12 +1143,876 @@
 				)
 				(effects
 					(font
-						(face "Century Gothic")
+						(face "Arial")
 						(size 1.524 1.524)
 					)
 					(justify left top)
 				)
 				(uuid "8c7ab985-81e5-4f83-b8b7-9180505462e3")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 33.02 89.662 0)
+				(size 15.24 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "374b81a1-8df5-4443-8252-1c441951c7c7")
+			)
+			(table_cell "2026-11-22"
+				(exclude_from_sim no)
+				(at 48.26 89.662 0)
+				(size 27.94 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "a46585f8-cf0c-4cd7-b0ca-09b4c9587516")
+			)
+			(table_cell "Test pads and spare connectors excluded from BOM; +6V bulk 2 x 68 µF + 4 x 22 µF (C801 to C806)"
+				(exclude_from_sim no)
+				(at 76.2 89.662 0)
+				(size 228.6 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "a36e2b89-951e-47d1-a250-684b167eef62")
+			)
+			(table_cell "0.88 to 0.91"
+				(exclude_from_sim no)
+				(at 304.8 89.662 0)
+				(size 30.48 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "177246bd-5f58-4c6f-b13c-50905f6a5d2e")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 335.28 89.662 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "2a82cb4a-aca6-43e1-bdc2-28fdfe1aaecc")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 360.68 89.662 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "52d676b4-4040-484b-9618-700020f64d50")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 33.02 93.98 0)
+				(size 15.24 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "8119d862-73f7-4406-b2a3-367668d0df7b")
+			)
+			(table_cell "2026-11-24"
+				(exclude_from_sim no)
+				(at 48.26 93.98 0)
+				(size 27.94 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "f5739da3-9071-432e-b91b-15c85e193acd")
+			)
+			(table_cell "Servo supply split into +VSERVO1 and +VSERVO2 (6 to 8.4 V), one UBEC per rail"
+				(exclude_from_sim no)
+				(at 76.2 93.98 0)
+				(size 228.6 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "ffb5a5a7-3d19-46b0-962d-86d94dcf71c8")
+			)
+			(table_cell "0.92 to 0.93"
+				(exclude_from_sim no)
+				(at 304.8 93.98 0)
+				(size 30.48 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "4cf38ce0-a79d-4f1b-a299-00a3a3fd0a66")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 335.28 93.98 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "079bb61f-7eb8-4d9d-a172-6e9b7436e5df")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 360.68 93.98 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "e36e5fb2-f514-422d-9f6c-22a4ea53dbcf")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 33.02 98.298 0)
+				(size 15.24 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "ddab7fc7-ed6f-43c8-94b4-fe92746cfe53")
+			)
+			(table_cell "2026-11-28"
+				(exclude_from_sim no)
+				(at 48.26 98.298 0)
+				(size 27.94 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "bf5c8a96-e84a-4a52-972a-33a6fd4cac7c")
+			)
+			(table_cell "Six board LEDs replaced by two RGB LEDs D901, D902"
+				(exclude_from_sim no)
+				(at 76.2 98.298 0)
+				(size 228.6 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "545854c6-f3b5-4b34-b634-6cf4f2a7778c")
+			)
+			(table_cell "0.94 to 0.95"
+				(exclude_from_sim no)
+				(at 304.8 98.298 0)
+				(size 30.48 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "ac19b81b-35ef-4bfa-95af-9b721ec60620")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 335.28 98.298 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "42c8c5a9-80b3-4628-983a-2945a2fdc1b9")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 360.68 98.298 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "46b94f9a-3e29-481d-b801-2cf26a7ee07e")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 33.02 102.616 0)
+				(size 15.24 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "6d5bcc5c-0189-4066-ba40-a6e7f6d222a1")
+			)
+			(table_cell "2026-12-01"
+				(exclude_from_sim no)
+				(at 48.26 102.616 0)
+				(size 27.94 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "2897ed93-54f7-4437-a9da-f15eb7fb758c")
+			)
+			(table_cell "Spare outputs removed (CN707 to CN710); 6-layer stackup"
+				(exclude_from_sim no)
+				(at 76.2 102.616 0)
+				(size 228.6 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "363a14d0-de40-43f9-96a9-15077c82fed5")
+			)
+			(table_cell "0.96"
+				(exclude_from_sim no)
+				(at 304.8 102.616 0)
+				(size 30.48 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "81d00882-5f4e-4d38-9c48-c643e1231c79")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 335.28 102.616 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "130446c7-debb-4fed-b1be-5a9373cc1b08")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 360.68 102.616 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "480b05b7-40ed-4ce5-a48f-08746e4c2ba3")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 33.02 106.934 0)
+				(size 15.24 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "337838a6-d3a8-4152-80a1-c2a534bb3d56")
+			)
+			(table_cell "2026-12-02"
+				(exclude_from_sim no)
+				(at 48.26 106.934 0)
+				(size 27.94 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "f4fd0f0d-9c1f-44ac-a0fc-398220e030c0")
+			)
+			(table_cell "H743 VCAP split; board rules; JLC06161H-3313 build; servo rail copper; USB pair accepted"
+				(exclude_from_sim no)
+				(at 76.2 106.934 0)
+				(size 228.6 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "14929574-704d-444e-b1f5-7930df0aacce")
+			)
+			(table_cell "0.97 to 1.03"
+				(exclude_from_sim no)
+				(at 304.8 106.934 0)
+				(size 30.48 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "b324ca4d-40e0-47dd-a26d-a3fe4e1ce67f")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 335.28 106.934 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "a42c70f6-1dc0-4c00-af83-478494094e63")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 360.68 106.934 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "ed0c9e9c-e33f-4201-8307-a71ab3e2f80f")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 33.02 111.252 0)
+				(size 15.24 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "923fe273-2687-41cb-b8c9-6b4ddb50377d")
+			)
+			(table_cell "2026-12-03"
+				(exclude_from_sim no)
+				(at 48.26 111.252 0)
+				(size 27.94 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "23c5adc1-50bb-4184-a715-0a5a647a2e4a")
+			)
+			(table_cell "U201 tray part STM32H743VIT6; rail test pads TP101 to TP104"
+				(exclude_from_sim no)
+				(at 76.2 111.252 0)
+				(size 228.6 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "f62c1ab1-dc62-42ba-ad71-2dcf760fcd04")
+			)
+			(table_cell "1.04"
+				(exclude_from_sim no)
+				(at 304.8 111.252 0)
+				(size 30.48 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "328c6013-3493-420e-8674-5228e9d422fe")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 335.28 111.252 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "51e8b599-9d95-4ab1-913d-c470f33e7e10")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 360.68 111.252 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "123d8c1c-3996-488e-96b3-6088558eb69f")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 33.02 115.57 0)
+				(size 15.24 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "1996409b-8ac0-473f-9ea2-1b2547e5b588")
+			)
+			(table_cell "2026-12-04"
+				(exclude_from_sim no)
+				(at 48.26 115.57 0)
+				(size 27.94 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "9b0b9bbf-fe04-43b6-af25-b6d61bd7606e")
+			)
+			(table_cell "Phase CHECK; F100 debug pads 1.5 mm; ERC and DRC clean; P3 review"
+				(exclude_from_sim no)
+				(at 76.2 115.57 0)
+				(size 228.6 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "93bdafc2-6e00-4813-bc42-7b2b5a12b59f")
+			)
+			(table_cell "1.05 to 1.06"
+				(exclude_from_sim no)
+				(at 304.8 115.57 0)
+				(size 30.48 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "64c23e13-b3e9-4b6d-a351-61dbcee3dcbc")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 335.28 115.57 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "a2e22528-9b0f-41d4-a744-3d4978aa2db2")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 360.68 115.57 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "02ac7d68-0525-4caa-adaf-0ca77590e6f5")
+			)
+			(table_cell "A"
+				(exclude_from_sim no)
+				(at 33.02 119.888 0)
+				(size 15.24 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "0e05eadd-fd9d-470a-9e71-f5af52853fee")
+			)
+			(table_cell "2026-12-05"
+				(exclude_from_sim no)
+				(at 48.26 119.888 0)
+				(size 27.94 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "a2515d66-f629-4925-ac51-7da317ddaf41")
+			)
+			(table_cell "Rev A released for fabrication"
+				(exclude_from_sim no)
+				(at 76.2 119.888 0)
+				(size 228.6 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "dc7ace26-2c0b-4440-9a5c-a2fd9d5dbef8")
+			)
+			(table_cell "1.07"
+				(exclude_from_sim no)
+				(at 304.8 119.888 0)
+				(size 30.48 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "10e7e14c-ac8b-4ad9-a366-778f163176c1")
+			)
+			(table_cell "Natchpai"
+				(exclude_from_sim no)
+				(at 335.28 119.888 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "f2e91ebc-3c35-452a-8191-ffb5daece97a")
+			)
+			(table_cell ""
+				(exclude_from_sim no)
+				(at 360.68 119.888 0)
+				(size 25.4 4.318)
+				(margins 1.27 1.27 1.27 1.27)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(face "Arial")
+						(size 1.524 1.524)
+					)
+					(justify left top)
+				)
+				(uuid "3bd0b6c2-e8b2-4a26-b9a5-5085da400341")
 			)
 		)
 	)
