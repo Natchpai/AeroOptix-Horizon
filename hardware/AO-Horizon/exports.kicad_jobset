@@ -301,7 +301,7 @@
         "2cff9176-040e-414d-a564-e26c358944bf"
       ],
       "settings": {
-        "output_path": "documents/manufacturing/Fabrication/Gerbers/"
+        "output_path": "documents/manufacturing/Fabrication/Gerber/"
       },
       "type": "folder"
     }

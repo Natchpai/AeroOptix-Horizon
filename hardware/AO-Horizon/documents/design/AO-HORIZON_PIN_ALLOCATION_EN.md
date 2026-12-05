@@ -1,7 +1,7 @@
 # AeroOptix-Horizon: MCU Pin Allocation
 
-**Revision:** 0.34
-**Updated:** 2026-12-01
+**Revision:** 0.35
+**Updated:** 2026-12-05
 **Status:** `ALLOCATED`, not `VERIFIED`: signed off by the human owner on 2026-11-21 (section 6; checklist P1 closed). The software team's answers (pinmap review 0.2 and 0.3, decisions file) are applied. The IO MCU is the STM32F100C8T6B (DEC-002). Partly drawn in the schematic (spec 4.2 "Schematic state"); the drawn labels match this allocation (F-19). HSE from CMOS oscillators (DEC-044, DEC-045). Actuator outputs per DEC-050 and DEC-051 (F100 MAIN 1 to 8, H743 AUX 1 to 4); no pin changed. Since 2026-11-24, F100 PA5 is the second servo rail sense (DEC-110, DEC-113), and the `mcu-io` resistors are re-annotated (spec 4.2 F100 row). DMA and interrupt priority checks are firmware work (P2-005); timer clocks are part of the pin review (P1-001). Not a verification record.
 **Requirement refs:** IF-010 to IF-024, IF-030 to IF-037, IF-040 to IF-051, SEN-001 to SEN-003, DEC-002, DEC-014 to DEC-018, DEC-043 to DEC-047, DEC-050, DEC-051, DEC-053, DEC-054, DEC-056, DEC-057, DEC-060, DEC-068, DEC-069, DEC-079, DEC-115, DEC-116. Checklist tasks: P1-001 (partial), P1-003 (partial).
 **Decision owner:** Hardware
@@ -191,8 +191,8 @@ Closed findings stay listed with their outcome.
 - [ ] P2-018: pull-down value on the PWM lines (F-16; no DShot since DEC-050).
 - [x] OPEN-028: oscillator data meets the HSE bypass limits of both MCUs and the LCSC codes match the part numbers (spec CMP-010, 2026-11-19); the two INFO margins on U302 were accepted 2026-11-20 (spec DEC-089).
 - [x] Pick the weak pull-up value on F100 PA10 and PB11, and the resistors for the px4io LEDs on PB14, PB15 and PA11. Done 2026-11-20: 10 kΩ and 220 Ω (spec DEC-079).
-- [ ] Run the datasheet text match on the rows marked `not checked`, and on the section 2 rows against the F100 DS. Carried to P3-009 (before release).
-- [ ] Human confirms critical pins (power, SWD, USB, BOOT0, oscillator inputs) against the datasheet pinout figures. Carried to P3-009 (before release).
+- [x] Run the datasheet text match on the rows marked `not checked`, and on the section 2 rows against the F100 DS. Done before the Rev A release, by the human owner (2026-12-05, "Done already"; P3-009).
+- [x] Human confirms critical pins (power, SWD, USB, BOOT0, oscillator inputs) against the datasheet pinout figures. Done before the Rev A release, by the human owner (2026-12-05, "Done already"; P3-009).
 
 ## 5. Sources
 
@@ -216,5 +216,5 @@ Closed findings stay listed with their outcome.
 | Date | 2026-11-21 |
 | Scope | Sections 1 and 2 (H743 and F100 pins, alternate functions, timers, reserved and unused pins) at rev 0.29, and the schematic labels on the MCU pins (F-19; ERC 2026-11-21 10:50, 0 errors, 0 warnings) |
 | Conflicts resolved | F-01 to F-12 closed earlier (section 3). F-16 PWM pull-downs: 100 kΩ, spec DEC-073. F-20 servo rail sense divider: spec DEC-066. F-21 PA8 PPM level: U303 buffer, spec DEC-057. F-22 PB0 buzzer and PB5 safety switch: Q701 and R309 (was R310), spec DEC-057. Boot pins: spec DEC-095. |
-| Carried | F-15 motor stop on an H743 hang: bench test P4-011 (spec OPEN-017). DMA streams and interrupt priorities: firmware, P2-005. Datasheet text match on rows marked `not checked` and the critical-pin check against the datasheet figures: P3-009. |
+| Carried | F-15 motor stop on an H743 hang: bench test P4-011 (spec OPEN-017). DMA streams and interrupt priorities: firmware, P2-005. Datasheet text match on rows marked `not checked` and the critical-pin check against the datasheet figures: done by the human owner before the Rev A release (2026-12-05, P3-009). |
 | Result | `ALLOCATED`. Not `VERIFIED`: no bench or firmware evidence yet. |

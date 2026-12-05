@@ -1,9 +1,9 @@
 # AeroOptix-Horizon: Execution Checklist
 
-**Revision:** 0.93
-**Updated:** 2026-12-04
+**Revision:** 0.94
+**Updated:** 2026-12-05
 **Status:** Active execution tracker; not an approval or verification record
-**Requirements authority:** [AO-HORIZON_SPEC_EN.md](AO-HORIZON_SPEC_EN.md) rev 1.06
+**Requirements authority:** [AO-HORIZON_SPEC_EN.md](AO-HORIZON_SPEC_EN.md) rev 1.07
 
 Use the specification for confirmed requirements and decisions. This checklist records the sequence of work and the evidence needed to close each gate. Diagram content is reference material. User-confirmed requirements take precedence. All sensor parts are chosen (DEC-008, DEC-010, DEC-011); their lifecycle and sourcing risks are open.
 
@@ -22,7 +22,7 @@ Use the specification for confirmed requirements and decisions. This checklist r
 | P0   | Requirements | No unresolved requirement prevents MCU-resource, bus, connector, or power-architecture allocation. Sensor-specific choices stay TBD and block only the allocations they affect. | DONE (closed by the human owner, 2026-11-19; leftovers moved to P2 and P4, P0-022 deferred) |
 | P1   | Allocation | The mapping has actual pins and alternate functions, passes documented resource checks, and has review evidence. It may then be called `ALLOCATED`. It is not automatically `VERIFIED`. | DONE (closed by the human owner, 2026-11-21; mapping `ALLOCATED`, not `VERIFIED`; bench items moved to P4, P1-017 deferred to P2-005) |
 | P2   | Schematic | Hardware schematic review is closed, electrical interfaces and reserved resources are documented, and no unresolved hardware blocker affects bring-up. Firmware ownership, PX4 target, bootloader, and software protocol details may stay deferred. | DONE (closed by the human owner, 2026-11-21: "Close P2"; review record signed; layout and bench leftovers moved to P3 and P4, P2-005 deferred) |
-| P3   | PCB and release package | PCB, BOM, fabrication data, and release manifest are reviewed and approved by the Human engineering owner. | OPEN (kept open by the human owner, 2026-12-04; only P3-009 left) |
+| P3   | PCB and release package | PCB, BOM, fabrication data, and release manifest are reviewed and approved by the Human engineering owner. | DONE (closed by the human owner, 2026-12-05, with the Rev A release; spec rev 1.07) |
 | P4   | Bring-up | Repeatable bench evidence exists, and every remaining issue has an owner and a defined disposition. | OPEN |
 
 ## P0: Requirements
@@ -123,7 +123,7 @@ Firmware task P2-005 does not block the hardware release.
 | P3-006 | Review thermal/current constraints and manufacturability. Merged into P3-010 on 2026-11-19. | MFG-001 to MFG-003 | TBD | N/A | See P3-010 |
 | P3-007 | Confirm BOM, footprints, alternates, assembly notes, and test-point access. Done 2026-12-03 (human owner): BOM rev-A released and its components ordered (DEC-129); rail pads TP101 to TP104 accepted (DEC-128). Labels, the U201 Value and the link audit moved to P3-015. | MFG-002 to MFG-004, TST-001 to TST-007 | Human | DONE | DEC-129; `documents/manufacturing/Assembly/BOM/BOM_AO-Horizon_rev-A_2026-12-02.csv` |
 | P3-008 | Create a hardware release package. Merged into P3-009 on 2026-11-19. |  | TBD | N/A | See P3-009 |
-| P3-009 | Create the hardware release package (schematic, PCB, BOM, and a release manifest that records firmware integration as deferred) and obtain the human engineering owner's approval for fabrication release. Merged P3-008 on 2026-11-19. | P3-007 | Human | OPEN | Hardware release manifest; explicit approval record |
+| P3-009 | Create the hardware release package (schematic, PCB, BOM, and a release manifest that records firmware integration as deferred) and obtain the human engineering owner's approval for fabrication release. Merged P3-008 on 2026-11-19. Done 2026-12-05: Rev A released by the human owner ("release Rev A from current files", "P3-009 and P3 DONE"). No pick-and-place file or separate manifest file. | P3-007 | Human | DONE | Release baseline commit `8016f15`; outputs commit `c1a9085` (Gerber, drill, assembly PDF, iBOM); schematic PDF `AO-Horizon_rev-A_2026-12-04.pdf`; spec rev 1.07 change-note |
 | P3-010 | Define PCB fabrication parameters (layer count, stackup, copper weight, trace/space, hole/via, soldermask, finish) and review thermal, current and manufacturability, including the servo copper (OPEN-021) and the H743 copper (power budget section 11). Decided: 6 layers (DEC-117), JLC06161H-3313 build (DEC-123), board rules (DEC-119, DEC-120). Done 2026-12-02: JLCPCB DFM check (OPEN-040, DEC-122), servo copper estimate (OPEN-021). USB pair (DEC-125) and CN601 gap (DEC-121) accepted. Done 2026-12-04 (human owner, P3 review: "P3-010 fab params"); OPEN-040 closed. | PCB-001 to PCB-005, MFG-001 to MFG-003, OPEN-040, DEC-119, DEC-120, DEC-122, DEC-123 | TBD | DONE | Human owner, 2026-12-04 (P3 review); OPEN-040 closed |
 | P3-011 | Route PWM/actuator outputs and the H743↔F100 USART. Merged into P3-003 on 2026-11-19. | PCB-014, PCB-015 | TBD | N/A | See P3-003 |
 | P3-012 | Close the 5 V Plan B follow-ups (DEC-108, OPEN-041): MBR230LSFT1G ratings and drop, the Plan B population of the U101 resistors and the D103 status LED, and the LCSC check. Default BOM: U101 fitted, D105 and D106 DNP. Done 2026-12-04 (human owner, P3 review: "P3-012 Plan B"); OPEN-041 closed. | PWR-010, PWR-015 | Hardware | DONE | Human owner, 2026-12-04 (P3 review); OPEN-041 closed |
@@ -175,9 +175,8 @@ Open items live in the specification, section 8.2. Each row names its owner and 
 - P0 cleared 2026-11-19 (DEC-061, DEC-062; P0-022 deferred). P1 closed 2026-11-21 by the human owner: pin allocation `ALLOCATED`, not `VERIFIED` (pin allocation section 6). No spec open item needs schematic work (spec rev 0.78).
 - DEC-116 (2026-12-01, commit `9192fe9`): spare outputs removed from the schematic and the PCB; ERC on that save 0 errors, 0 warnings (`kicad-cli`). The `+6V` capacitor and dual servo rail PCB updates are done (checklist rev 0.83). Layout on 6 copper layers (DEC-117) with the board rules decided on 2026-12-02 (DEC-119, DEC-120). H743 VCAP split into two nets (DEC-118); ERC on the 2026-12-02 14:01 save 0 errors, 0 warnings (`kicad-cli`). The PCB matches the schematic after Update PCB from Schematic (DRC schematic parity, 15:33 save).
 - P2 closed 2026-11-21 by the human owner ("Close P2"); the schematic review record is signed. Any schematic change from here needs an ERC re-run; latest `kicad-cli` ERC on the 2026-12-03 14:32 save (TP101 to TP104, U201 Value): 0 errors, 0 warnings.
-- BOM rev-A released and its components ordered, no PCB yet (DEC-129, P3-007 `DONE`). Phase CHECK since 2026-12-04 (human owner: "ok, start check phase"; spec rev 1.05). CHECK baseline: the 2026-12-04 saves (schematic 18:41, PCB 18:45), ERC and DRC clean. Next: regenerate the release package from that baseline (the schematic PDF is from 2026-11-22, the assembly PDF and ibom are from before the 18:41 save; no pick-and-place file found), then your approval (P3-009).
-- P3 review 2026-12-04 (human owner): seven P3 tasks `DONE` and their open items closed (spec rev 1.06). Gate P3 stays OPEN with P3-009 left.
+- Rev A released for fabrication (human owner, 2026-12-05, "release Rev A from current files"; spec rev 1.07). Release baseline commit `8016f15`: ERC 0 errors, 0 warnings; DRC 0 violations, 0 unconnected pads. P3-009 and gate P3 `DONE`. BOM rev-A released and its components ordered (DEC-129).
 - Collect the team inputs: ESC data and PWM rate, receiver lead, parts table and team tests (P0-022, OPEN-017, OPEN-034).
 - Software team: HSE bypass, the IST8310 start at 0x0C and the tilt servo PWM rate (P2-005); notes in `AO-HORIZON_SW_NOTES_EN.md` rev 0.3 and `AO-HORIZON_SW_CLOCK_NOTE_EN.md`.
 - Bench items wait for P4: reset paths and BOOT0 (P4-002), USB and ST bootloader (P4-005), servo bus dip (P4-002), sensor power-up order (P4-015).
-- Do not begin fabrication release until the applicable P2 and P3 evidence and Human approval are complete.
+- Next: order the PCB, then bring-up (gate P4).

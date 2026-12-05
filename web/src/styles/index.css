@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* The board GLB and the renders (Showcase) are binary; scanning them for
-   class names makes the build run out of memory. */
+/* The board GLB, the renders and the lighting map (Showcase) are binary;
+   scanning them for class names makes the build run out of memory. */
 @source not '../../public/models';
 @source not '../../public/images';
+@source not '../../public/env';
 @import './theme.css';
 
 @custom-variant dark (&:is(.dark *));
