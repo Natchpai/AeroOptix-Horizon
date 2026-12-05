@@ -1,7 +1,7 @@
 {
   "source": "Hardware-Copilot",
-  "ref": "chore/release-v5.0.0",
-  "commit": "a02283c03298fa0d2da363bf9c154bdf7e546435",
+  "ref": "v5.0.0",
+  "commit": "5afeb3a05976d497d6f1ee5635c026379daee477",
   "version": "5.0.0",
   "exclude": [
     "skills/git-workflow"
