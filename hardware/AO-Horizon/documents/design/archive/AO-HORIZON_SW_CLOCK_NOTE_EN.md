@@ -5,7 +5,7 @@
 **From:** Hardware
 **To:** Software team
 **Status:** Request for firmware changes (checklist P1-017). Not a verification record. The board is in schematic capture; nothing is built yet.
-**Requirements authority:** [AO-HORIZON_SPEC_EN.md](AO-HORIZON_SPEC_EN.md) rev 0.38 (DEC-017, DEC-022, DEC-044, DEC-045, OPEN-028)
+**Requirements authority:** [AO-HORIZON_SPEC_EN.md](../AO-HORIZON_SPEC_EN.md) rev 0.38 (DEC-017, DEC-022, DEC-044, DEC-045, OPEN-028)
 
 ## 1. Summary
 

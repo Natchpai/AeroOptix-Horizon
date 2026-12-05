@@ -13,8 +13,8 @@ AeroOptix-Horizon is a KiCad 10 hardware design for a dual-MCU flight controller
 - `hardware/AO-Horizon/` is the KiCad project. The root `AO-Horizon.kicad_sch` links `block_diagram`, `top_hierarchical` and `revision_history`. `power_supplies` is a child of `top_hierarchical`, not of the root.
 - `sym-lib-table` and `fp-lib-table` sit next to the project, and every entry uses `${KIPRJMOD}/library/...` (`0_<Family>` symbol and footprint libraries, `library/3D/<Family>/`). Stock models stay on `${KICAD10_3DMODEL_DIR}`.
 - `AO-Horizon-backups/` and `*.bak` are KiCad backups, not design sources. A `~AO-Horizon.kicad_pro.lck` file means KiCad has the project open: read only the saved files, and say the editor may hold unsaved changes.
-- `hardware/AO-Horizon/documents/design/` holds the Markdown records, listed in its `README.md`: the specification (`AO-HORIZON_SPEC_EN.md`), the execution checklist and the other records (`workflow.md` says how they work together).
-- **Team messages file:** `hardware/message.md` (see `workflow.md`). A done item may also be recorded in `hardware/AO-Horizon/documents/design/todo.md`.
+- `hardware/AO-Horizon/documents/design/` holds the Markdown records, listed in its `README.md`: the specification (`AO-HORIZON_SPEC_EN.md`), the execution checklist and the other live records (`workflow.md` says how they work together). `design/archive/` holds finished notes: frozen, never updated, not a source for current values.
+- **Team messages file:** `hardware/message.md` (see `workflow.md`).
 - `web/` is the team website, built from the README, spec, checklist and pin allocation. After restructuring those files, run `npm run check` in `web/`.
 
 ## Rules

@@ -168,13 +168,17 @@ export function HistoryPage() {
                           </p>
                           {open && (
                             <a
-                              href={sourceUrl(meta.sources.spec, c.line)}
+                              href={sourceUrl(
+                                c.file ?? meta.sources.spec,
+                                c.line
+                              )}
                               target='_blank'
                               rel='noreferrer'
                               onClick={(e) => e.stopPropagation()}
                               className='mt-2 inline-block text-xs text-primary hover:underline'
                             >
-                              Spec line {c.line}
+                              {c.file ? 'Spec history archive' : 'Spec'} line{' '}
+                              {c.line}
                             </a>
                           )}
                         </TableCell>

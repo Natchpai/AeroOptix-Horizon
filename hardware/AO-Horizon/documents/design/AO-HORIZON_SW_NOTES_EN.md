@@ -4,7 +4,7 @@
 **Updated:** 2026-11-28
 **From:** Hardware
 **To:** Software team
-**Status:** Firmware notes from the schematic reviews of 2026-11-20. Not a verification record. The board is in schematic capture; nothing is built yet. The HSE bypass request is in [AO-HORIZON_SW_CLOCK_NOTE_EN.md](AO-HORIZON_SW_CLOCK_NOTE_EN.md).
+**Status:** Firmware notes from the schematic reviews of 2026-11-20. Not a verification record. The board is in schematic capture; nothing is built yet. The HSE bypass request is in [archive/AO-HORIZON_SW_CLOCK_NOTE_EN.md](archive/AO-HORIZON_SW_CLOCK_NOTE_EN.md).
 **Requirements authority:** [AO-HORIZON_SPEC_EN.md](AO-HORIZON_SPEC_EN.md) rev 0.94 (IF-047, DEC-115, DEC-080, DEC-083, DEC-088, DEC-092, 4.2)
 
 Each note says what the board does, what we ask from the firmware, and where the evidence is. "Needed" means the board will not work as intended without it; "preferred" means it works either way.

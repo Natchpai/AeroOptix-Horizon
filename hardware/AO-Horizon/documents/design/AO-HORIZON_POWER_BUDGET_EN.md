@@ -13,7 +13,7 @@ Evidence labels follow `.claude/rules/engineering.md`: `VERIFIED`, `ASSUMED`, `E
 Source keys used below:
 - **Spec**: `AO-HORIZON_SPEC_EN.md`.
 - **Bosch**: Bosch Sensortec product page, fetched 2026-10-18.
-- **IMU rec**: `AO-HORIZON_IMU_SELECTION_EN.md` (datasheet values extracted by agy, `NOT_VERIFIED`).
+- **IMU rec**: `archive/AO-HORIZON_IMU_SELECTION_EN.md` (datasheet values extracted by agy, `NOT_VERIFIED`).
 - **Snippet**: search-result text of a PDF datasheet. Not opened, always `NOT_VERIFIED`.
 - **TI**: ti.com product pages and HTML datasheets (TPS62142: SLVSAJ0F Rev. F; TPS735: SBVS087M), fetched 2026-10-18 and 2026-10-19.
 - **TDK and iSentek text**: ICM-45686 DS-000489 Rev 1.1, ICP-20100 DS-000416 Rev 1.3, BMP581 Rev 1.13 and IST8310 V1.8, read as NotebookLM source fulltext (2026-11-21).
@@ -230,7 +230,7 @@ All `TBD`. Items to decide:
 - TI TPS735 (TPS73533DRBR): https://www.ti.com/product/TPS735 and https://www.ti.com/document-viewer/TPS735/datasheet/electrical-characteristics-slvscd4719
 - TI TPS212x (TPS2121): SLVSEA3F, https://www.ti.com/product/TPS2121 (ACTIVE, fetched 2026-11-01), in NotebookLM notebook `TPS212x 2.8-V to 22-V Priority Power MUX with Seamless Switchover` (added by the human owner; not opened by Claude)
 - ST STM32H743VI: DS12110 Rev 11, NotebookLM notebook `STM32H743VI` (not opened by Claude)
-- ICM-45686: see `AO-HORIZON_IMU_SELECTION_EN.md`
+- ICM-45686: see `archive/AO-HORIZON_IMU_SELECTION_EN.md`
 - DS3235 servo: DS SERVO sheet for DS3235 / DS3235-180 / DS3235-270, no revision or date, copy at https://hajim.rochester.edu/me/sites/kelley/me240/DS3235-270_datasheet.pdf, NotebookLM notebook `Servos` (added 2026-11-19 with the human owner's approval; not opened by Claude)
 - Kingmax C507 servo: Kingmax spec sheet, French translation, no version, https://www.intermodel.fr/fichiers/C507KINGMAX.pdf, NotebookLM notebook `Servos` (added 2026-11-19 with the human owner's approval; not opened by Claude)
 - Requirements: `AO-HORIZON_SPEC_EN.md` sections on power, safety and interfaces
