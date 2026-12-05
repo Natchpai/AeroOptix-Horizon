@@ -160,8 +160,9 @@ take the next unused ID.
    and the human approves, move the closed open-item rows and the task
    tables of closed gates, unchanged, to one new file in `archive/` (for
    example `<SPEC>_CLOSED_<date>.md`), and leave a one-line link where they
-   were. Note the move in the change-note row. Treat `long_dec`, `long_open`
-   and `large_spec` the same way: propose the trim, do not apply it unasked.
+   were. Note the move in the change-note row. Treat `long_dec`, `long_open`,
+   `large_spec` and `long_changelog` (the CHANGELOG, which `hw-docs` owns) the
+   same way: propose the trim, do not apply it unasked.
 
 Apply review answers in the same order: a closed open item starts with
 `Closed <date>: <the human's words>` and its owner cell becomes `Closed`; a

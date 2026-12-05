@@ -208,6 +208,15 @@ def val(expr, tag, default=None):
     return x[1] if x and len(x) > 1 else default
 
 
+def flag(expr, tag):
+    """A yes/no token such as (dnp yes): True, False, or None when absent."""
+    v = val(expr, tag)
+    return {'yes': True, 'no': False}.get(v) if isinstance(v, str) else None
+
+
+FLAGS = ('dnp', 'in_bom', 'on_board', 'exclude_from_sim')
+
+
 def properties(expr):
     return {p[1]: p[2] for p in children(expr, 'property') if len(p) > 2}
 
@@ -243,7 +252,8 @@ def symbol_info(expr, file):
             'value': p.get('Value'), 'footprint': p.get('Footprint'),
             'lib_id': val(expr, 'lib_id'), 'uuid': val(expr, 'uuid'),
             'position': first(expr, 'at')[1:] if first(expr,'at') else None,
-            'unit': val(expr, 'unit'), 'instances': instances, 'properties': p}
+            'unit': val(expr, 'unit'), 'instances': instances, 'properties': p,
+            **{f: flag(expr, f) for f in FLAGS}}
 
 
 def sheet_info(expr, file):
@@ -1605,7 +1615,7 @@ def list_components(root, data, max_instances, sheet=None, prefix=None):
             row = rows.setdefault((node['path'], reference), {
                 'reference': reference, 'value': sym['value'], 'lib_id': sym['lib_id'],
                 'sheet_name': node['parent_sheet_name'], 'instance_path': node['path'],
-                'file': str(file), 'units': []})
+                'file': str(file), 'units': [], 'dnp': sym['dnp'], 'in_bom': sym['in_bom']})
             unit = (one['unit'] if one else None) or sym['unit']
             if unit is not None and unit not in row['units']:
                 row['units'].append(unit)

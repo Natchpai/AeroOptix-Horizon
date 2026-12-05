@@ -55,6 +55,12 @@ copper or a board area is `pcb`. If both apply, run `sch` first, then `pcb`.
 - Find the requirements record with a file search (for example `*SPEC*.md`
   under the project's documents folder) and cite its IDs in findings. If
   there is none, say so and treat the operating range as `ASSUMED`.
+- **Accepted risks.** When a decision row (`DEC-xxx`) accepts a specific
+  risk, such as a dim LED or a margin, do not raise that risk again. List it
+  as `INFO` with the DEC ID only when the user asks for every finding. A DEC
+  never covers a wrong connection, polarity, pin or label; still report
+  those. If the design changed the circuit the DEC accepted, review it again
+  and say the DEC may be stale.
 - Severity rates one finding, not the design: `CRITICAL`, `MAJOR`, `MINOR`,
   `INFO`. Each finding also has a status (Confirmed defect, Potential risk,
   or undecided / `NOT_VERIFIED`) and an evidence label.

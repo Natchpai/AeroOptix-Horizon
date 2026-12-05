@@ -97,8 +97,8 @@ Resolve the script and project paths first; do not assume the working directory.
 | Command | Purpose |
 |---|---|
 | `summary` | Per schematic file: `symbol_count` (every placed symbol, power symbols too), `component_count` (references without `#`), child sheets. A reused sheet file is counted once. |
-| `components [--sheet <name>] [--prefix <p>]` | List reference, value, `lib_id` and instance path. |
-| `component <ref>` | Locate a component; all its properties (`properties`). |
+| `components [--sheet <name>] [--prefix <p>]` | List reference, value, `lib_id`, instance path, `dnp` and `in_bom`. |
+| `component <ref>` | Locate a component; all its properties (`properties`) and the `dnp`, `in_bom`, `on_board` and `exclude_from_sim` flags. |
 | `sheet <name>` | Locate a hierarchical sheet. |
 | `pins <ref>` | Symbol pins with local wire/label geometry. |
 | `local-net <ref>` | Sheet-local wires, junctions, labels, power symbols. |
@@ -203,6 +203,9 @@ Report the scope actually reached, not the one requested, if expansion failed.
   entry.
 - `components` returns one row per component and sheet instance. A
   `warnings` entry says when `--sheet` matched no sheet instance.
+- The flags are read from the placed symbol's own tokens: `true` for `yes`,
+  `false` for `no`, `null` when the saved file has no token (not stated;
+  do not assume KiCad's default).
 - `netlist <target>` returns `KICAD_NETLIST_NET` rows (`net_name`,
   `matched_by` net or reference, `nodes` with reference, pin number, pin
   function and type, `netlist_tool`, `netlist_source`), or

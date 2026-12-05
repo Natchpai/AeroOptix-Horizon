@@ -15,7 +15,8 @@ authority or Evidence rules.
 - Human engineers retain final authority over design decisions and approvals.
 - Design files are read-only by default: schematics (`.kicad_sch`), PCB layouts
   (`.kicad_pcb`), project files (`.kicad_pro`), symbol and footprint libraries,
-  design rules, and approval records.
+  design rules, and approval records. This is the rule even where the
+  project's hook or permissions allow the edit without a prompt.
 - Authorization to modify means the human approved a specific change to
   specific files or items. A general request to "improve" or "fix" the design
   is not enough; propose first.

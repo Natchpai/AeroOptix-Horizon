@@ -109,6 +109,8 @@ their own short lines.
    a net name firmware depends on).
 4. Merge related commits into one entry. Skip typo, CI and `.claude/` changes
    unless they affect users. Ask for a missing fact instead of guessing.
+5. When `/progress-update` preflight reports `long_changelog` for a section,
+   say so. Shorten that section to pointer lines only when the user asks.
 
 **Release `<version>`:** only when the human has set the version and date.
 Move the `[Unreleased]` entries into `## [<version>] - <YYYY-MM-DD>`. Build
