@@ -67,7 +67,12 @@ const ID_RE = /^[A-Z]{2,5}-\d{2,3}$/
 // ---------- spec: every row whose first cell is a stable ID ----------
 const specLines = read(SPEC)
 const ids: Record<string, unknown> = {}
-for (const t of parseTables(specLines)) {
+// The live spec first, so it wins; closed open items moved to the spec
+// history archive (spec 1.09) stay known to the site from there.
+const idSources: [string, string[]][] = [[SPEC, specLines]]
+if (fs.existsSync(path.join(repo, SPEC_HISTORY))) idSources.push([SPEC_HISTORY, read(SPEC_HISTORY)])
+for (const [idFile, idLines] of idSources)
+for (const t of parseTables(idLines)) {
   for (const r of t.rows) {
     const id = r.cells[0]
     // keep the first (defining) row when an ID appears in more tables
@@ -87,7 +92,7 @@ for (const t of parseTables(specLines)) {
       closed:
         /^Closed\b/.test(r.cells[1] ?? '') ||
         /^Closed\b/.test(r.cells[r.cells.length - 1] ?? ''),
-      file: SPEC,
+      file: idFile,
       line: r.line,
       text,
     }
