@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { commitUrl, meta } from '@/data'
+import { commitUrl, fabNote, meta, released } from '@/data'
 import { useLayout } from '@/context/layout-provider'
 import {
   Sidebar,
@@ -72,11 +72,25 @@ export function AppSidebar() {
         ))}
       </SidebarContent>
       <SidebarFooter>
-        <div className='rounded-md border border-status-open/40 bg-status-open/10 px-3 py-2 text-xs leading-snug group-data-[collapsible=icon]:hidden'>
-          <span className='font-semibold text-status-open'>{meta.phase}</span>
+        <div
+          className={
+            released
+              ? 'rounded-md border border-status-decided/40 bg-status-decided/5 px-3 py-2 text-xs leading-snug group-data-[collapsible=icon]:hidden'
+              : 'rounded-md border border-status-open/40 bg-status-open/10 px-3 py-2 text-xs leading-snug group-data-[collapsible=icon]:hidden'
+          }
+        >
+          <span
+            className={
+              released
+                ? 'font-semibold text-status-decided'
+                : 'font-semibold text-status-open'
+            }
+          >
+            {meta.phase}
+          </span>
           <span className='text-muted-foreground'>
             {' '}
-            · spec rev {meta.specRevision} · not for fabrication
+            · spec rev {meta.specRevision} · {fabNote}
           </span>
           <a
             href={commitUrl(meta.build.commit)}

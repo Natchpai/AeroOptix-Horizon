@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { meta } from '@/data'
+import { fabNote, meta, released } from '@/data'
 import { Box, Camera, Download, Image } from 'lucide-react'
 import {
   Card,
@@ -101,7 +101,8 @@ export function Showcase() {
         <div>
           <h1 className='text-2xl font-bold tracking-tight'>Showcase</h1>
           <p className='text-muted-foreground'>
-            The board as it stands in KiCad. Photos follow once boards are built.
+            The board as it stands in KiCad. Photos follow once boards are
+            built.
           </p>
         </div>
         {model ? <BoardViewer /> : <NoModel />}
@@ -185,8 +186,14 @@ function BoardViewer() {
           </CardDescription>
         </div>
         <div className='flex items-center gap-2'>
-          <span className='rounded-md border border-status-open/50 px-2 py-0.5 text-xs font-medium text-status-open'>
-            {meta.phase} layout · not for fabrication
+          <span
+            className={
+              released
+                ? 'rounded-md border border-status-decided/50 px-2 py-0.5 text-xs font-medium text-status-decided'
+                : 'rounded-md border border-status-open/50 px-2 py-0.5 text-xs font-medium text-status-open'
+            }
+          >
+            {meta.phase} layout · {fabNote}
           </span>
           <a
             href={src}
