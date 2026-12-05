@@ -187,13 +187,15 @@ export type Task = {
   line: number
 }
 
-/** One row of the spec section 9 change-note table. */
+/** One row of the spec section 9 change-note table, or of its archive. */
 export type SpecChange = {
   revision: string
   date: string
   description: string
   approvedBy: string
   line: number
+  /** set for a note moved to the spec history archive; else the spec */
+  file?: string
 }
 
 /** A table from a design record, cells as written there. */

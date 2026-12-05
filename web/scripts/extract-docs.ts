@@ -14,6 +14,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const repo = path.resolve(here, '../..')
 const designDir = 'hardware/AO-Horizon/documents/design'
 const SPEC = `${designDir}/AO-HORIZON_SPEC_EN.md`
+const SPEC_HISTORY = `${designDir}/archive/AO-HORIZON_SPEC_HISTORY_EN.md`
 const PINS = `${designDir}/AO-HORIZON_PIN_ALLOCATION_EN.md`
 const CHECKLIST = `${designDir}/AO-HORIZON_EXECUTION_CHECKLIST_EN.md`
 const README = 'README.md'
@@ -181,16 +182,27 @@ const changeTable = parseTables(specLines).find(
   (t) => /^9\.\s/.test(t.heading) && t.headers[0] === 'Revision'
 )
 if (!changeTable) throw new Error('spec: section 9 change notes table not found')
-// every change note for the Spec history page; the last 5 for the Overview
-const specHistory = changeTable.rows
-  .map((r) => ({
+// older notes moved to the spec history archive (2026-12-05); it is optional
+const archivedTable = fs.existsSync(path.join(repo, SPEC_HISTORY))
+  ? parseTables(read(SPEC_HISTORY)).find(
+      (t) => /change notes/i.test(t.heading) && t.headers[0] === 'Revision'
+    )
+  : undefined
+const noteRow =
+  (file?: string) =>
+  (r: { cells: string[]; line: number }) => ({
     revision: r.cells[0],
     date: r.cells[1],
     description: r.cells[2] ?? '',
     approvedBy: r.cells[3] ?? '',
     line: r.line,
-  }))
-  .reverse()
+    ...(file ? { file } : {}),
+  })
+// every change note for the Spec history page; the last 5 for the Overview
+const specHistory = [
+  ...(archivedTable?.rows.map(noteRow(SPEC_HISTORY)) ?? []),
+  ...changeTable.rows.map(noteRow()),
+].reverse()
 if (!specHistory.length) throw new Error('spec: section 9 change notes table is empty')
 const specChanges = specHistory.slice(0, 5)
 // revision and date of every note, for Ctrl+K (the full text stays in history.json)
