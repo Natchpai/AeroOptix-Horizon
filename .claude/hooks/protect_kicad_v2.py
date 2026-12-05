@@ -35,11 +35,14 @@ WRITE_ALL = {'rm', 'mv', 'touch', 'truncate', 'tee', 'patch', 'rmdir', 'unlink',
              # PowerShell aliases of the cmdlets above
              'del', 'erase', 'ri', 'rd', 'move', 'mi', 'ren', 'rni', 'sc', 'ac',
              'clc', 'ni'}
-WRITE_LAST = {'cp', 'install', 'copy-item', 'ln', 'copy', 'cpi'}  # only the destination
-INPLACE = {'sed', 'perl'}                              # only with -i
+WRITE_LAST = {'cp', 'install', 'copy-item', 'ln', 'copy', 'cpi',  # only the destination
+              'rsync', 'xcopy'}
+INPLACE = {'sed', 'perl'}                              # only with -i (also -pi, -Ei, --in-place)
+INPLACE_FLAG = re.compile(r'^(?:-(?!I)[A-Za-z]*i|--in-place(?:=|$))')  # not perl -Ilib
 GIT_WRITE = {'checkout', 'restore', 'reset', 'clean', 'apply', 'rm', 'mv'}
 OUTPUT_FLAGS = {'-o', '--output'}                      # e.g. kicad-cli ... -o PATH
 INTERPRETERS = {'python', 'python3', 'py', 'node', 'powershell', 'pwsh', 'perl'}
+VERSIONED = re.compile(r'^(?:python|pythonw|py|node|perl|pwsh)[\d.]+$')  # python3.12, perl5.38
 WRITE_HINT = re.compile(r"(?i)open\([^)]*['\"][wax]|write|rmtree|unlink|remove|"
                         r"set-content|out-file|copy|rename|move")
 # words that run the next word as the command
@@ -202,6 +205,8 @@ def split_segments(command):
             segs.append(cur)
             cur = ''
             i += 1
+        elif c == '|' and prev == '>':                # >| file is a redirect, not a pipe
+            cur += c
         elif (c in ';|\n()`'
               or (c == '&' and prev not in ('<', '>') and nxt != '>')
               or (c in '{}' and prev.isspace() and (nxt.isspace() or nxt == ';'))):
@@ -278,9 +283,9 @@ def shell_targets(command):
     """Paths a shell command would write to (best effort)."""
     targets = []
     for seg, toks in segments(command):
-        # redirections: > file, >> file, >file
+        # redirections: > file, >> file, >file, 2>file, &>file, &>>file, >|file
         for i, t in enumerate(toks):
-            m = re.match(r'^\d?>>?(.*)$', t)
+            m = re.match(r'^(?:\d|&)?>>?\|?(.*)$', t)
             if m:
                 targets.append(m.group(1) or (toks[i + 1] if i + 1 < len(toks) else ''))
         cmd = base(toks[0])
@@ -289,14 +294,21 @@ def shell_targets(command):
             targets += args
         elif cmd in WRITE_LAST and args:
             targets.append(args[-1])
-        elif cmd in INPLACE and any(t.startswith('-i') for t in toks[1:]):
+        elif cmd in INPLACE and any(INPLACE_FLAG.match(t) for t in toks[1:]):
             targets += args
+        elif cmd == 'robocopy':                        # robocopy SRC DST [FILE ...]
+            dest = [a for a in args if not re.fullmatch(r'/[A-Za-z]+(?::.*)?', a)][1:]
+            if dest:
+                folder = dest[0].replace('\\', '/')
+                targets += [folder] + [posixpath.join(folder, f) for f in dest[1:]]
+        elif cmd == 'dd':
+            targets += [t[3:] for t in toks[1:] if t.startswith('of=')]
         elif cmd == 'git' and args and args[0] in GIT_WRITE:
             targets += args[1:]
         for i, t in enumerate(toks[:-1]):
             if t in OUTPUT_FLAGS:
                 targets.append(toks[i + 1])
-        if cmd in INTERPRETERS and WRITE_HINT.search(seg):
+        if (cmd in INTERPRETERS or VERSIONED.match(cmd)) and WRITE_HINT.search(seg):
             targets += [t for t in toks[1:]]          # path-like strings inside
             targets += re.findall(r"[\w./:${}~-]+\.[\w]+|[\w./${}~-]*/[\w./${}~-]*", seg)
     return targets

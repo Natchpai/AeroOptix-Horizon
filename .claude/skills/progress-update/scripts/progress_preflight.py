@@ -550,6 +550,39 @@ def row_items(text: str) -> set:
     return out
 
 
+LONG_CHANGELOG = 60  # bullets in one CHANGELOG section
+CL_SECTION_RE = re.compile(r"(?m)^## \[(.+?)\].*$")
+CL_REV_RE = re.compile(r"(?i)\brev(?:ision)?\.?\s+(\d+\.\d+)\b")
+
+
+def changelog_findings(text: str) -> list:
+    """INFO rows for a CHANGELOG section that grew past a short record.
+
+    hw-docs keeps one pointer line per spec revision; a section with more than
+    LONG_CHANGELOG bullets, or a spec revision named on more than one top-level
+    bullet, is flagged. Pure: text in, rows out.
+    """
+    finds, heads = [], list(CL_SECTION_RE.finditer(text))
+    for i, h in enumerate(heads):
+        body = text[h.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+        lines = body.splitlines()
+        bullets = [ln for ln in lines if re.match(r"\s*[-*] ", ln)]
+        top = [ln for ln in lines if re.match(r"[-*] ", ln)]
+        revs = Counter(r for ln in top for r in set(CL_REV_RE.findall(ln)))
+        repeated = sorted((r for r, n in revs.items() if n > 1), key=lambda r: tuple(map(int, r.split("."))))
+        why = []
+        if len(bullets) > LONG_CHANGELOG:
+            why.append(f"{len(bullets)} bullets, over {LONG_CHANGELOG}")
+        if repeated:
+            more = f" and {len(repeated) - 10} more" if len(repeated) > 10 else ""
+            why.append(f"spec revisions on more than one line: {', '.join(repeated[:10])}{more}")
+        if why:
+            finds.append(["INFO", "long_changelog", f"CHANGELOG [{h.group(1)}]",
+                          "; ".join(why) + " (hw-docs keeps one pointer line per spec revision; "
+                          "the spec change-note holds the detail)"])
+    return finds
+
+
 def review_items(spec_text: str, checklist_text: str, readme_text: str | None,
                  refs: set | None, fields: dict | None, rev_of,
                  open_prefix: str = "OPEN", dec_prefix: str = "DEC",
@@ -878,6 +911,9 @@ def main() -> int:
             finds.extend(rows)
             review = {"items_checked": checked, "findings": len(rows),
                       "readme": "README.md" if readme.exists() else "MISSING"}
+        changelog = repo / "CHANGELOG.md"
+        if changelog.exists():
+            finds.extend(changelog_findings(changelog.read_text(encoding="utf-8")))
     except (OSError, ValueError, RuntimeError) as exc:
         print(json.dumps({"verification": "NOT_VERIFIED", "error": str(exc)}))
         return 1

@@ -148,7 +148,8 @@ class QuerySchRegression(unittest.TestCase):
             wire(40, 30, 45, 30),
             '(label "OTHER_TEST" (at 45 30 0))'), encoding='utf-8')
         mcu.write_text(content('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee',
-            component('R1', 40, 10, 'r1', f'/{ROOT_ID}/{MCU_SHEET_ID}'),
+            component('R1', 40, 10, 'r1', f'/{ROOT_ID}/{MCU_SHEET_ID}').replace(
+                '(unit 1)', '(unit 1) (in_bom no) (on_board yes) (dnp yes)', 1),
             wire(20, 10, 40, 10),
             '(hierarchical_label "PWM_LS_CH2" (at 20 10 0))',
             '(global_label "TEST_GLOBAL" (at 40 10 0))'), encoding='utf-8')
@@ -183,6 +184,10 @@ class QuerySchRegression(unittest.TestCase):
         r = self.call('component', 'U1')
         self.assertEqual(r['total_matches'], 1)
         self.assertEqual(r['results'][0]['reference_property'], 'U1')
+        self.assertIsNone(r['results'][0]['dnp'])  # no token: not stated, not assumed
+        r = self.call('component', 'R1')
+        flags = {k: r['results'][0][k] for k in ('dnp', 'in_bom', 'on_board', 'exclude_from_sim')}
+        self.assertEqual(flags, {'dnp': True, 'in_bom': False, 'on_board': True, 'exclude_from_sim': None})
 
     def test_03_sheet(self):
         r = self.call('sheet', 'MCU IOs')
@@ -569,6 +574,7 @@ class QuerySchRegression(unittest.TestCase):
         refs = [x['reference'] for x in r['results']]
         self.assertEqual(sorted(refs), ['PWR_FLAG1', 'PWR_FLAG2', 'R1', 'U1', 'U104', 'U105'])
         self.assertNotIn('#PWR01', refs)
+        self.assertEqual({(x['dnp'], x['in_bom']) for x in r['results'] if x['reference'] != 'R1'}, {(None, None)})
         r = self.call('components', '--prefix', 'U')
         self.assertEqual([x['reference'] for x in r['results']], ['U1', 'U104', 'U105'])
         r = self.call('components', '--sheet', 'MCU IOs')
@@ -576,7 +582,8 @@ class QuerySchRegression(unittest.TestCase):
         self.assertEqual(r['results'][0], {
             'reference': 'R1', 'value': 'Generic', 'lib_id': 'TEST:OnePin',
             'sheet_name': 'MCU IOs', 'instance_path': f'/{ROOT_ID}/{MCU_SHEET_ID}',
-            'file': str((self.dir / 'MCU IOs.kicad_sch').resolve()), 'units': ['1']})
+            'file': str((self.dir / 'MCU IOs.kicad_sch').resolve()), 'units': ['1'],
+            'dnp': True, 'in_bom': False})
         r = self.call('components', '--sheet', 'Power State', '--prefix', 'U', '--limit', '1')
         self.assertEqual([x['reference'] for x in r['results']], ['U1'])
         self.assertEqual(r['total_matches'], 3)
