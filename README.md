@@ -6,7 +6,7 @@
 
 > **Status:** `RELEASE` · **Board revision:** `A` · **Baseline:** `rev-a` · **KiCad:** `10.0.8`
 
-> **Rev A released for fabrication (specification rev 1.07, 2026-12-05).** Download the outputs from the [Rev A release](https://github.com/Natchpai/AeroOptix-Horizon/releases/tag/rev-a). Everything below is a design target from the specification, not a measured result.
+> **Rev A released for fabrication (specification rev 1.08, 2026-12-05).** Download the outputs from the [Rev A release](https://github.com/Natchpai/AeroOptix-Horizon/releases/tag/rev-a). Everything below is a design target from the specification, not a measured result.
 
 ## Overview
 
@@ -69,7 +69,7 @@ flowchart LR
 
 > Slate: not started, Amber: current phase, Green: completed. The project owner declares the phase; the diagram does not approve a design or a release.
 
-| Area | State at Rev A (baseline commit `8016f15`) |
+| Area | State at Rev A (baseline commit `90dc7e1`) |
 |---|---|
 | Schematic | 12 sheets, drawn and reviewed (gate P2 closed 2026-11-21). Parts and references: [schematic state](hardware/AO-Horizon/documents/design/schematic-state.md); decisions per sheet: specification 4.2 |
 | PCB | Placed and routed: 263 footprints, 1943 tracks, 492 vias, 74 zones (gate P3 closed 2026-12-05) |
@@ -117,7 +117,7 @@ Interface allocations agreed with the software team (DEC-014, DEC-018) are in sp
 
 ## Verification
 
-ERC and DRC were run by the human owner on the Rev A baseline (commit `8016f15`, export jobset reports 2026-12-04 23:51). A pass is evidence, not proof of correctness.
+ERC and DRC were run by the human owner on the Rev A baseline (commit `90dc7e1`, export jobset reports 2026-12-05 10:32). A pass is evidence, not proof of correctness.
 
 | Check | Result | Evidence |
 |---|---|---|
