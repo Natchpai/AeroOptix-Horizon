@@ -124,6 +124,35 @@ class Lint(unittest.TestCase):
         cl = CHECKLIST.replace("Bad status.", "x" * 700)
         self.assertTrue(any(c == "long_task" for c, _ in self.finds(cl=cl)))
 
+    def test_size_rows_quiet_on_lean_records(self):
+        names = {c for c, _ in self.finds()}
+        self.assertFalse(names & {"long_dec", "long_open", "large_spec", "archive_candidates"})
+
+    def test_long_dec_and_open(self):
+        spec = SPEC.replace('Owner: "fine".', "y" * 600).replace("Clock margin (2026-01-01).", "z" * 700)
+        f = {(c, i): d for c, i, d in [(x[1], x[2], x[3]) for x in reg.lint(spec, CHECKLIST)]}
+        self.assertIn("DEC-001", f[("long_dec", "1 decisions")])
+        self.assertIn("OPEN-001", f[("long_open", "1 open items")])
+        closed = SPEC.replace("| OPEN-003 | Closed: done. | - | Closed |", "| OPEN-003 | " + "c" * 900 + " | - | Closed |")
+        self.assertNotIn("long_open", {c for c, _ in self.finds(spec=closed)})  # closed rows are not counted
+
+    def test_large_spec(self):
+        self.assertIn(("large_spec", "spec"), self.finds(spec=SPEC + "\n" + "x" * reg.LARGE_SPEC))
+
+    def test_archive_candidates(self):
+        rows = "".join(f"| OPEN-{n:03d} | Closed 2026-01-02: done. | - | Closed |\n" for n in range(10, 20))
+        spec = SPEC.replace("| OPEN-003 | Closed: done. | - | Closed |\n",
+                            "| OPEN-003 | Closed: done. | - | Closed |\n" + rows)
+        self.assertIn(("archive_candidates", "records"), self.finds(spec=spec))
+        gate_done = CHECKLIST.replace("| P2   | Schematic | Done when reviewed. | OPEN |",
+                                      "| P2   | Schematic | Done when reviewed. | DONE (2026-01-09) |")
+        # only DEFERRED or open work left under the closed gate: live work stays, no candidate
+        self.assertFalse([x for x in reg.lint(SPEC, gate_done) if x[1] == "archive_candidates"])
+        cl = gate_done.replace("| P2-001 | Pull-downs 2026-01-04. Left: value (OPEN-002). | IF-001 | HW | IN_PROGRESS |",
+                               "| P2-001 | Pull-downs 2026-01-04. Left: value (OPEN-002). | IF-001 | HW | DONE |")
+        d = [x[3] for x in reg.lint(SPEC, cl) if x[1] == "archive_candidates"]
+        self.assertTrue(d and "closed gates P2" in d[0])
+
 
 class ItemCites(unittest.TestCase):
     def test_item_cites(self):

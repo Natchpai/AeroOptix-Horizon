@@ -30,7 +30,7 @@ AeroOptix-Horizon is a KiCad 10 hardware design for a dual-MCU flight controller
 ## Tools
 
 - **Library part:** `kicad-part-start`, then `kicad-link-audit` before the part is placed. Link fixes go through `/kicad-symbol-sync` or `/kicad-footprint-sync`, with approval. The `kicad-*` skills are global; this repo keeps no copy.
-- **Design data:** `sch-inspect` and `pcb-inspect` extract evidence from the saved files; `sch-review` and `pcb-review` judge it. Query narrow targets (sheet, ref, net), and brief subagents the same way with exact paths. Unannotated refs such as `U?` return every match. `sch-inspect netlist-compare` checks the project graph against KiCad's netlist; run it only when asked.
+- **Design data:** `sch-inspect` and `pcb-inspect` extract evidence from the saved files; `hw-review` (`sch` or `pcb`) judges it. Query narrow targets (sheet, ref, net), and brief subagents the same way with exact paths. Unannotated refs such as `U?` return every match. `sch-inspect netlist-compare` checks the project graph against KiCad's netlist; run it only when asked.
 - **Docs:** the human runs `/progress-update` (design records); `hw-docs` keeps `README.md`, `CHANGELOG.md` and the phase line.
 - **Datasheets:** each sensor and MCU has a NotebookLM notebook (`notebooklm list --json`). JLCPCB stock and price are JavaScript-rendered and Mouser often times out, so supplier values from search snippets stay `NOT_VERIFIED`; spot-check key values before writing them into a `design/` record.
 

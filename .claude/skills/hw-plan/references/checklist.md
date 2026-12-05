@@ -1,33 +1,8 @@
----
-name: hardware-checklist
-description: Create, update, or audit an execution checklist for a hardware or PCB project. Turns specification requirements into gated tasks with owner, status, and required evidence. Use when the user asks for a hardware checklist, work plan, gate list, bring-up plan, or wants to check that every requirement has a task.
-argument-hint: "create | update | audit"
----
-
 # Hardware Checklist
 
 Track the work and evidence needed to close each gate of a hardware or PCB project. The checklist is a tracker. It is not an approval record, a verification record, or a phase declaration.
 
 Human engineers keep authority over decisions, approvals, and gate closure.
-
-## Evidence baseline
-
-- Label each significant claim `VERIFIED` (named evidence: CAD data, a
-  calculation or an official source), `ASSUMED` (assumption stated),
-  `ESTIMATED` (method and margin stated) or `NOT_VERIFIED` (evidence missing
-  or check not run).
-- Schematic and PCB PDFs are not read, by any tool. Project report PDFs may
-  be read.
-- Datasheet values come from the user, official manufacturer web pages, or
-  NotebookLM answers with cited text. Query an existing notebook without
-  asking. Adding a source or creating a notebook uploads a file and needs the
-  user's approval. A datasheet PDF is read directly only after the user
-  approves that file, citing file, revision, page and table. With no source,
-  the value is `NOT_VERIFIED`.
-- KiCad design and library files are read-only. Propose changes; do not apply
-  them.
-- If the project has `.claude/rules/engineering.md` and `pdf.md`, follow them;
-  they are the full policy.
 
 ## Template
 
@@ -50,7 +25,7 @@ Human engineers keep authority over decisions, approvals, and gate closure.
 
 ## Audit Output
 
-Report ID coverage and topic coverage separately. ID coverage is a script or exact-match count and is `VERIFIED`. Topic coverage (a requirement is covered by a task that has no ID link) is a judgment and is `ASSUMED`. Do not mix the two.
+Report ID coverage and topic coverage separately. ID coverage is a script or exact-match count and is `VERIFIED`. Topic coverage (a requirement is covered by a task that has no ID link) is a judgment and is `ASSUMED`. Do not mix the two. An ID that a task names only inside a range ("IF-010 to IF-024") is topic coverage: count it on its own row. Count requirement IDs from every spec table that defines them, not only the register.
 
 1. A counts table. Use a script for the counts when the files are large.
 
@@ -106,7 +81,7 @@ Report ID coverage and topic coverage separately. ID coverage is a script or exa
 
 ## Boundaries
 
-- Do not open, parse or assess schematic or PCB PDFs, and do not generate them. Other PDFs follow the evidence baseline above and `pdf.md`.
+- Do not open, parse or assess schematic or PCB PDFs, and do not generate them. Other PDFs follow the evidence baseline in `SKILL.md` and `pdf.md`.
 - Keep KiCad design and library files read-only.
 - Do not run ERC or DRC, claim their results, or treat a pass as proof of correctness.
 - Do not mark a task done, approve a gate, or declare a phase for the human.

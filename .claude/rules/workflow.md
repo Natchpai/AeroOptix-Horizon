@@ -77,16 +77,26 @@ design traceable.
   part, a value or rating, a topology, an interface or a layout rule. Quote
   the human. "Fine as drawn" or "accepted" on a detail is not a DEC: write it
   as one clause in the task it closes, or leave it to the commit message.
+  The row holds the choice, the quote, the date and the IDs it touches.
+  Evidence and calculations go to the record that owns the value (power
+  budget, pin allocation, spec calculation section). A later change is a new
+  DEC that amends it, not text added to the old row.
 - **Open item (`OPEN`).** Only when it blocks a gate (fab order, release,
   bring-up). A drawn but undecided detail that blocks nothing gets no record;
   the schematic is its record. A question for the team goes to the
-  team-messages file, not the spec.
+  team-messages file, not the spec. The row says what blocks the gate and
+  names the task that closes it; rewrite it as it narrows, do not append.
 - **Spec revision.** One per pull request, not per decision or commit (the
   open-revision rule in `progress-update`). A change-note row lists the IDs
   and what changed in at most two sentences; the quote stays in the DEC row.
 - **Notes and studies** (selection, sourcing, review answers, team notes) go
   to `archive/` next to the spec when they are done: frozen, not updated, and
   not a source for current values.
+- **Closed rows.** When a gate closes or a phase is declared, closed open
+  items and the task tables of closed gates may move to a new file in
+  `archive/`, with the human's approval. Keep the IDs there so they stay
+  traceable; never reuse them. A tool that reads the records must then read
+  the archive too.
 - **Questions.** Ask only what blocks the next step: at most 3 per task, at
   the end, in one AskUserQuestion call. List the rest in the report.
 

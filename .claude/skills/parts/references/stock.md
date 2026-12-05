@@ -1,39 +1,8 @@
----
-name: stock-select
-description: >-
-  Finds and filters electronic parts that can be sourced from DigiKey, Mouser,
-  LCSC, or the JLCPCB Parts Library, and builds a price, stock and lead-time
-  table for known part numbers. Use when the user asks for in-stock parts,
-  supplier-specific alternatives, availability, price breaks, MOQ, JLCPCB
-  assembly-ready parts, or a price or stock comparison table. Not for
-  engineering fit. Does not order anything.
-argument-hint: "[function | MPN | requirements] [supplier] [quantity] | table <MPN> [<MPN> ...] | table add <MPN>"
----
-
 # Stock-Based Component Selection
 
 Find a shortlist of parts that can be bought now. This skill covers **supplier
 stock and purchase constraints**, not the electrical design. Search by the
 requirement, not by a preferred manufacturer, part number or category.
-
-## Evidence baseline
-
-- Label each significant claim `VERIFIED` (named evidence: CAD data, a
-  calculation or an official source), `ASSUMED` (assumption stated),
-  `ESTIMATED` (method and margin stated) or `NOT_VERIFIED` (evidence missing
-  or check not run).
-- Schematic and PCB PDFs are not read, by any tool. Project report PDFs may
-  be read.
-- Datasheet values come from the user, official manufacturer web pages, or
-  NotebookLM answers with cited text. Query an existing notebook without
-  asking. Adding a source or creating a notebook uploads a file and needs the
-  user's approval. A datasheet PDF is read directly only after the user
-  approves that file, citing file, revision, page and table. With no source,
-  the value is `NOT_VERIFIED`.
-- KiCad design and library files are read-only. Propose changes; do not apply
-  them.
-- If the project has `.claude/rules/engineering.md` and `pdf.md`, follow them;
-  they are the full policy.
 
 ## Scope and boundaries
 
@@ -53,7 +22,7 @@ requirement, not by a preferred manufacturer, part number or category.
 - Ordering, reserving, uploading a BOM, signing in and changing a KiCad project
   all need explicit authorization. Inspection is read-only.
 - Engineering fit and trade-offs, and datasheet, package, footprint and pinout
-  checks, are separate work (`component-select` and `component-check`, if
+  checks, are separate work (`parts select` and `parts check`, if
   installed). Passing the stock filters does **not** mean the part is
   electrically approved.
 
@@ -159,6 +128,6 @@ Date: YYYY-MM-DD | Region: ... | Currency: ... | Qty: ...
 ```
 
 Part numbers go across the top in the same order as the spec table
-(`component-select` table mode); supplier details go down the side, repeated
+(`parts table spec`); supplier details go down the side, repeated
 for each supplier the user names. An optional second table in the same layout
 gives the best verified in-stock supplier, its stock and price.

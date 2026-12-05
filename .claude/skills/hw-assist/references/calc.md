@@ -1,14 +1,3 @@
----
-name: eng-calc
-description: >-
-  Performs, checks, or audits engineering calculations for electronic
-  hardware. Use when the user asks to calculate component values, power,
-  current, voltage, timing, filters, control parameters, losses, thermal
-  behavior, tolerances, margins or worst cases, or to check an existing
-  equation or result.
-argument-hint: "[calculation | specifications | equation to verify]"
----
-
 # Engineering Calculations
 
 Give calculations another engineer can audit. This skill sets a **calculation
@@ -37,25 +26,6 @@ method**, not a formula bank, a topology, a component value or a part choice.
   user asks.
 - Cite only sources you actually read.
 
-## Evidence baseline
-
-- Label each significant claim `VERIFIED` (named evidence: CAD data, a
-  calculation or an official source), `ASSUMED` (assumption stated),
-  `ESTIMATED` (method and margin stated) or `NOT_VERIFIED` (evidence missing
-  or check not run).
-- Schematic and PCB PDFs are not read, by any tool. Project report PDFs may
-  be read.
-- Datasheet values come from the user, official manufacturer web pages, or
-  NotebookLM answers with cited text. Query an existing notebook without
-  asking. Adding a source or creating a notebook uploads a file and needs the
-  user's approval. A datasheet PDF is read directly only after the user
-  approves that file, citing file, revision, page and table. With no source,
-  the value is `NOT_VERIFIED`.
-- KiCad design and library files are read-only. Propose changes; do not apply
-  them.
-- If the project has `.claude/rules/engineering.md` and `pdf.md`, follow them;
-  they are the full policy.
-
 ## Workflow
 
 1. **Define the target.** The quantity, operating mode, constraints, available
@@ -80,12 +50,12 @@ method**, not a formula bank, a topology, a component value or a part choice.
 
 ## Optional companions
 
-- `design-assist`: calculations compare architectures; a formula alone does
+- `hw-assist design`: calculations compare architectures; a formula alone does
   not choose the architecture.
-- `component-select`: turn calculated limits into device requirements. One
+- `parts select`: turn calculated limits into device requirements. One
   matching parameter does not pick an MPN.
-- `stock-select`: sourcing comes after technical fit.
-- `component-check`: actual datasheet ratings, tolerances, operating
+- `parts stock`: sourcing comes after technical fit.
+- `parts check`: actual datasheet ratings, tolerances, operating
   conditions and package limits.
 - `sch-inspect`: targeted schematic facts; inferred connectivity stays
   unverified.

@@ -14,7 +14,7 @@ Markdown edits only. The human keeps every design decision, the phase, and
 every git action.
 
 `<skills dir>` below is the folder that holds this skill. Sibling skills
-(`sch-inspect`, `pcb-inspect`, `hardware-checklist`) are used when installed
+(`sch-inspect`, `pcb-inspect`, `hw-plan checklist`) are used when installed
 there; when one is missing, do that part by hand and say so in the report.
 
 **One history.** The spec change-note table is the design history. The
@@ -149,12 +149,19 @@ take the next unused ID.
    that closes them; the change-note row (IDs and at most two sentences); the
    verdict line if a top item changed. Link `schematic-state.md`; do not copy
    part lists.
-2. **Checklist:** follow `hardware-checklist`. The open revision; task status
+2. **Checklist:** follow `hw-plan checklist`. The open revision; task status
    (`DONE` needs evidence and the human's confirmation); rewrite the task's
    current state and `Left:` instead of appending; a task for each new open
    item no task covers; the next-action line.
 3. **Live records:** edit only a record that owns a changed value (power
-   budget for rails, pin allocation for MCU pins). Never edit `archive/`.
+   budget for rails, pin allocation for MCU pins). Never edit an existing
+   file in `archive/`.
+4. **Archive (only when asked):** when preflight lists `archive_candidates`
+   and the human approves, move the closed open-item rows and the task
+   tables of closed gates, unchanged, to one new file in `archive/` (for
+   example `<SPEC>_CLOSED_<date>.md`), and leave a one-line link where they
+   were. Note the move in the change-note row. Treat `long_dec`, `long_open`
+   and `large_spec` the same way: propose the trim, do not apply it unasked.
 
 Apply review answers in the same order: a closed open item starts with
 `Closed <date>: <the human's words>` and its owner cell becomes `Closed`; a

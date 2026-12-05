@@ -43,6 +43,10 @@ CLOSED_OWNER_RE = re.compile(r"^Closed(?![-\w])")
 REV_HEADER_RE = re.compile(r"(?mi)^(?:\*\*Revision:\*\*\s*|\|\s*\**(?:Document\s+)?revision\**\s*\|\s*)(\d+(?:\.\d+)+)")
 MD_NAME_RE = re.compile(r"([A-Za-z0-9_.\-]+\.md)\b")
 LONG_TASK = 600
+LONG_DEC = 500       # selected option + notes of one DEC row
+LONG_OPEN = 600      # description of one open (not closed) item
+LARGE_SPEC = 80_000  # characters; about 20k tokens each time the spec is read
+ARCHIVE_CLOSED = 10  # closed open-item rows before they are worth archiving
 
 # Role -> header names that mean it (lower case, compared after stripping
 # backticks and '*'). Position is the fallback when no header matches.
@@ -301,6 +305,51 @@ def lint(spec_text: str, checklist_text: str | None, rev_of=None,
         finds.append(["INFO", "long_task", f"{len(long)} tasks",
                       f"task text over {LONG_TASK} characters (keep the statement, 'Left:' and the current "
                       f"state; history goes to the spec change-note): {', '.join(long)}"])
+    finds += size_findings(spec_text, spec, cl)
+    return finds
+
+
+def _finished(task: Record) -> bool:
+    """DONE or N/A: a row that can move to archive/. DEFERRED work stays live."""
+    return status_text(task.cells.get("status", "")).upper().startswith(("DONE", "N/A"))
+
+
+def size_findings(spec_text: str, spec: Register, cl: Register) -> list[list]:
+    """INFO rows for records that grew past the lean-record limits (workflow.md)."""
+    finds = []
+    long = [rid for rid, r in spec.kind("dec").items()
+            if len(r.cells.get("choice", "")) + len(r.cells.get("notes", "")) > LONG_DEC]
+    if long:
+        finds.append(["INFO", "long_dec", f"{len(long)} decisions",
+                      f"selected option and notes over {LONG_DEC} characters (keep the choice, the quote, "
+                      f"the date and IDs; evidence goes to the record that owns the value): {', '.join(long)}"])
+    closed, long = [], []
+    for rid, r in spec.kind("open").items():
+        desc = r.cells.get("desc", "")
+        if is_closed(desc, r.cells.get("owner", "")):
+            closed.append(rid)
+        elif len(desc) > LONG_OPEN:
+            long.append(rid)
+    if long:
+        finds.append(["INFO", "long_open", f"{len(long)} open items",
+                      f"description over {LONG_OPEN} characters (keep what blocks the gate and the task "
+                      f"that closes it): {', '.join(long)}"])
+    if len(spec_text) > LARGE_SPEC:
+        finds.append(["INFO", "large_spec", "spec",
+                      f"{len(spec_text) // 1000}k characters, over {LARGE_SPEC // 1000}k; see archive_candidates "
+                      "and the long_* rows"])
+    tasks = cl.kind("task")
+    done_gates = [g for g, r in cl.kind("gate").items()
+                  if status_text(r.cells.get("status", "")).upper().startswith("DONE")
+                  and any(t.startswith(f"{g}-") and _finished(r2) for t, r2 in tasks.items())]
+    if len(closed) >= ARCHIVE_CLOSED or done_gates:
+        parts = []
+        if len(closed) >= ARCHIVE_CLOSED:
+            parts.append(f"{len(closed)} closed open items in the spec")
+        if done_gates:
+            parts.append(f"task tables of closed gates {', '.join(done_gates)} in the checklist")
+        finds.append(["INFO", "archive_candidates", "records",
+                      f"{'; '.join(parts)}; with the human's approval move them to a new file in archive/"])
     return finds
 
 

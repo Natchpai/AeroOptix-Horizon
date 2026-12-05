@@ -14,8 +14,8 @@ argument-hint: "readme create|update | changelog init|update [range]|release <ve
 
 One skill for the three root documents a hardware repo keeps for people:
 `README.md`, `CHANGELOG.md`, and the phase line in the README. The design
-records (spec, checklist) belong to `progress-update`, `hardware-specification`
-and `hardware-checklist`; this skill points to them and does not copy them.
+records (spec, checklist) belong to `progress-update`, `hw-plan spec`
+and `hw-plan checklist`; this skill points to them and does not copy them.
 
 Pick the mode from the argument or the request. If it is unclear, ask.
 
@@ -114,7 +114,10 @@ their own short lines.
 Move the `[Unreleased]` entries into `## [<version>] - <YYYY-MM-DD>`. Build
 the design part from the pointer lines (first and last spec revision in the
 release, with the main IDs) and the rest from the entries and
-`git log <last tag>..HEAD`. Do not tag or publish.
+`git log <last tag>..HEAD`. The release section describes the board as
+released: merge entries per area and drop steps undone before the release
+(a part tried and replaced, a sheet drawn and removed). The full path stays
+in the spec change-notes and Git. Do not tag or publish.
 
 ## Mode: `phase <DRAFT | PRELIMINARY | CHECK | RELEASE>`
 - `DRAFT`: schematic capture in progress; PCB not started.

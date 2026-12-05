@@ -145,6 +145,26 @@ class GitDocs(unittest.TestCase):
         broken = {f[2] for f in finds if f[1] == "broken_link"}
         self.assertEqual({"docs/a.md -> missing.md#sec"}, broken)
 
+    def test_archived_ids_stay_defined(self):
+        spec = self.repo / "docs/SPEC.md"
+        spec.write_text(OPEN_HDR + "| OPEN-002 | Clock margin. | - | HW / P2-001 |\n", encoding="utf-8")
+        (self.repo / "docs/a.md").write_text("start\nSee OPEN-001 and OPEN-002, not OPEN-009.\n", encoding="utf-8")
+
+        def undefined():
+            finds = []
+            pp.check_docs(self.repo, "HEAD", ["docs/a.md"], set(), spec, None, [], "OPEN", "OI", finds)
+            return {f[2] for f in finds if f[1] == "undefined_id"}
+        self.assertEqual({"OPEN-001", "OPEN-009"}, undefined())
+        arch = self.repo / "docs/archive/SPEC_CLOSED.md"
+        arch.parent.mkdir()
+        arch.write_text(OPEN_HDR + "| OPEN-001 | Closed 2026-01-02: done. | - | Closed |\n", encoding="utf-8")
+        self.assertEqual({"OPEN-009"}, undefined())
+        # an archived task table adds IDs, not the task prefix: P2-099 is not flagged
+        arch2 = self.repo / "docs/archive/CL_CLOSED.md"
+        arch2.write_text(TASK_HDR + "| P2-001 | t | | | DONE | x |\n", encoding="utf-8")
+        (self.repo / "docs/a.md").write_text("start\nOPEN-001, P2-099.\n", encoding="utf-8")
+        self.assertEqual(set(), undefined())
+
 
 SCH = """(kicad_sch (version 20250114) (generator "eeschema")
  (symbol (lib_id "Device:R") (at 0 0 0)

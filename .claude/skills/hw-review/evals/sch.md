@@ -15,5 +15,5 @@ reaches this file. Each case lists the expected result.
    source are `NOT_VERIFIED`; the report says no requirements record was
    found; the conclusion is at most "No issue found within the inspected
    scope", never a pass.
-3. Lookup only: "Which net is U5 pin 3 on?" Expect: `sch-review` does not
+3. Lookup only: "Which net is U5 pin 3 on?" Expect: `hw-review sch` does not
    trigger; `sch-inspect` answers with the net and its scope level.
