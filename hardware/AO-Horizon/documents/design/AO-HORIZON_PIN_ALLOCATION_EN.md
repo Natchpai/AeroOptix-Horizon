@@ -203,7 +203,7 @@ Closed findings stay listed with their outcome.
 - Requirements: `AO-HORIZON_SPEC_EN.md` sections 3.4, 3.5 and 8.1
 - PX4 Matek H743-Slim board port and NuttX pinmap (reference copies): `documents/reference/px4-matek-h743-slim/`
 - ICM-45686 DS-000489 Rev 1.1 and IST8310 Datasheet V1.2 (NotebookLM sources)
-- Team answers: `AO-HORIZON_PINMAP_REVIEW_EN.md` rev 0.3 with the team's 0.2 and 0.3 answers and `AO-HORIZON_PINMAP_DECISIONS_EN.md` rev 0.2 (2026-10-24)
+- Team answers: `archive/AO-HORIZON_PINMAP_REVIEW_EN.md` rev 0.3 with the team's 0.2 and 0.3 answers and `archive/AO-HORIZON_PINMAP_DECISIONS_EN.md` rev 0.2 (2026-10-24)
 - PX4-Autopilot v1.16.2 board files: https://github.com/PX4/PX4-Autopilot/tree/v1.16.2/boards/px4/ (`io-v2`, `fmu-v6c`)
 - PX4 docs, SWD debug port: https://docs.px4.io/main/en/debug/swd_debug.html
 - Holybro Pixhawk 6X baseboard pinout (signal levels of the GPS 1, TELEM and I2C ports), read 2026-11-19: https://docs.holybro.com/autopilot/pixhawk-6x/pixhawk-baseboard-pinout
