@@ -1,6 +1,6 @@
 # AO-Horizon team website
 
-Static site for the team. Pages: Overview, About this site, Block diagram (three views), Pinout (as a table or by peripheral), Decisions, Open items, Checklist (filter by gate, state and owner), Spec history, Traceability, Power budget, BOM and Showcase (the board 3D model; renders and photos come later).
+Static site for the team. Pages: Overview, About this site, Block diagram (three views), Pinout (as a table or by peripheral), Decisions, Open items, Checklist (filter by gate, state and owner), Spec history, Traceability, Power budget, BOM and Showcase (the board 3D model, KiCad renders and a photo of the assembled Rev A board).
 
 The design records in `hardware/AO-Horizon/documents/design/` and the engineer's BOM export stay the source of truth. The site reads them at build time and adds no values of its own.
 
