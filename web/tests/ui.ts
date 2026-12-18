@@ -10,7 +10,7 @@
  * a next-action task chip opens its Checklist row, and an Overview
  * revision chip and a Decisions "Mentioned in" revision chip open their
  * Spec history rows, the Checklist owner chip filters its rows and a gate
- * blocker chip opens its Open items row (OPEN-011 under P4, no closed item
+ * blocker chip opens its Open items row (none once every gate is DONE, no closed item
  * listed), an unknown ?owner= or ?status= shows a pressed chip that clears
  * it, "Mentioned in" shows a reload note when the notes chunk fails, the
  * Pinout "By peripheral" view lists every H743 pin once and a SPI1 pin click
@@ -185,6 +185,33 @@ async function clearLabels(page: Page, where: string) {
     return out
   })
   for (const h of hits) fail(where, h)
+}
+
+/** Showcase: the render and the board photo load (lazy, so scroll first). */
+async function showcaseImages(page: Page, theme: string) {
+  const where = `/showcase ${theme}`
+  for (const name of ['Render_AO-Horizon_RevA_top', 'Photo_AO-Horizon_RevA_top']) {
+    const img = page.locator(`img[src$="${name}.webp"]`)
+    if ((await img.count()) !== 1) {
+      fail(where, `no image ${name}.webp`)
+      continue
+    }
+    await img.scrollIntoViewIfNeeded()
+    try {
+      await page.waitForFunction(
+        (n) => {
+          const el = document.querySelector<HTMLImageElement>(
+            `img[src$="${n}.webp"]`
+          )
+          return !!el && el.complete && el.naturalWidth > 0
+        },
+        name,
+        { timeout: 10000 }
+      )
+    } catch {
+      fail(where, `image ${name}.webp did not load`)
+    }
+  }
 }
 
 async function noSideScroll(page: Page, where: string) {
@@ -578,8 +605,17 @@ async function headersClear(browser: Browser) {
  * badges are the bordered spans in `main`.
  */
 async function lightContrast(browser: Browser) {
+  // OPEN while a task is open; after the last gate closed, DEFERRED instead
+  const statuses = Object.values(
+    (generated('progress.json') as { tasks: Record<string, { status: string }> })
+      .tasks
+  ).map((t) => t.status)
   const cases: [string, string, string[]][] = [
-    ['checklist', 'main span.border', ['OPEN', 'DONE']],
+    [
+      'checklist',
+      'main span.border',
+      [statuses.includes('OPEN') ? 'OPEN' : 'DEFERRED', 'DONE'],
+    ],
     ['power', 'main span.border', ['ESTIMATED', 'NOT_VERIFIED']],
     // the declared phase, as the site shows it
     ['power', '[data-sidebar=footer] span', [generated('meta.json').phase]],
@@ -832,8 +868,11 @@ async function gateBlockers(browser: Browser) {
   if (JSON.stringify(got) !== JSON.stringify(want))
     fail(where, `shown ${JSON.stringify(got)}, not ${JSON.stringify(want)}`)
   // fixed points, in case the computation above drifts with the page code
-  if (!got.P4?.includes('OPEN-011'))
-    fail(where, `OPEN-011 is not listed under P4: ${JSON.stringify(got.P4)}`)
+  if (
+    progress.gates.every((g) => g.status === 'DONE') &&
+    Object.keys(got).length
+  )
+    fail(where, `every gate is DONE, but blockers show: ${JSON.stringify(got)}`)
   const closed = new Set(
     ids.filter((s) => s.kind === 'OPEN' && s.closed).map((s) => s.id)
   )
@@ -1479,6 +1518,7 @@ async function main() {
       ]) {
         const v = await open(browser, route, { theme })
         for (const e of v.errors) fail(`/${route} ${theme}`, `page error: ${e}`)
+        if (route === 'showcase') await showcaseImages(v.page, theme)
         await v.close()
       }
 

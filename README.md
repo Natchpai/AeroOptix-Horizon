@@ -6,7 +6,12 @@
 
 > **Status:** `RELEASE` · **Board revision:** `A` · **Baseline:** `rev-a` · **KiCad:** `10.0.8`
 
-> **Rev A released for fabrication (specification rev 1.08, 2026-12-05).** Download the outputs from the [Rev A release](https://github.com/Natchpai/AeroOptix-Horizon/releases/tag/rev-a). Everything below is a design target from the specification, not a measured result.
+> **Rev A released for fabrication (specification rev 1.08, 2026-12-05).** Download the outputs from the [Rev A release](https://github.com/Natchpai/AeroOptix-Horizon/releases/tag/rev-a). **Project complete: Rev A built and brought up** (human owner, 2026-12-18; specification rev 1.10). Bring-up passed, with no measurements recorded; the remaining firmware and flight checks are handed over to the software and flight team. Everything below is a design target from the specification, not a measured result.
+
+<p align="center">
+  <img src="web/public/images/Photo_AO-Horizon_RevA_top.jpg" alt="Assembled AO-Horizon Rev A board, top side" width="60%">
+</p>
+<p align="center"><em>Assembled Rev A board, top side.</em></p>
 
 ## Overview
 
@@ -73,9 +78,10 @@ flowchart LR
 |---|---|
 | Schematic | 12 sheets, drawn and reviewed (gate P2 closed 2026-11-21). Parts and references: [schematic state](hardware/AO-Horizon/documents/design/schematic-state.md); decisions per sheet: specification 4.2 |
 | PCB | Placed and routed: 263 footprints, 1943 tracks, 492 vias, 74 zones (gate P3 closed 2026-12-05) |
-| BOM | Rev-A released and its components ordered; the PCB is not ordered yet (DEC-129) |
+| BOM | Rev-A released and its components ordered (DEC-129) |
+| Boards | Rev A assembled; bring-up passed, gate P4 closed (human owner, 2026-12-18) |
 | Library | Project symbols, footprints and 3D models for every part in use; each placed part carries the human `STATUS` check |
-| Next | PCB order and bring-up (gate P4) |
+| Next | None for hardware. Handed over to the software and flight team: P0-022, P2-005, P4-011, P4-016, P4-017 |
 
 ## Rev A Outputs
 
@@ -109,7 +115,7 @@ Interface allocations agreed with the software team (DEC-014, DEC-018) are in sp
 
 - IO MCU and clocks: STM32F100C8T6B for px4io at 24 MHz; CMOS oscillators with HSE bypass set in firmware (DEC-002, DEC-017, DEC-044, DEC-045).
 - USB power: bench supply only, needs a USB-C port above 1 A; the power module has priority (DEC-031 to DEC-034, DEC-038).
-- Actuator outputs and H743 failure: the ESCs run timer PWM from the F100 (no DShot). When the H743 stops, the F100 turns the motors off and sets the surfaces to a fixed position, with no landing; the tilt servos on the H743 hold their last angle (DEC-050, DEC-051). Whether the ESCs stop on the failsafe pulse is open (OPEN-017).
+- Actuator outputs and H743 failure: the ESCs run timer PWM from the F100 (no DShot). When the H743 stops, the F100 turns the motors off and sets the surfaces to a fixed position, with no landing; the tilt servos on the H743 hold their last angle (DEC-050, DEC-051). Whether the ESCs stop on the failsafe pulse is not checked; it is handed over to the team (OPEN-017, P4-011).
 - Net names: a signal that leaves its sheet starts with its port, plus the MCU peripheral on peripheral pins (for example `GPS1_UART2_TX`); `H7_`/`F1_` on nets local to an MCU sheet; `_B` for active-low (DEC-052).
 - Sensor sourcing: ICP-20100 is EOL, BMP581 stock is short (OPEN-004 closed by the human owner, 2026-12-04).
 - Sensor use and vibration: sample rates, calibration and how PX4 uses the redundant sensors are software work, deferred (DEC-061). No numeric vibration limit for revision 1: the soft mount is the control, checked with PX4 vibration metrics in the flight logs (DEC-062).
@@ -126,16 +132,11 @@ ERC and DRC were run by the human owner on the Rev A baseline (commit `90dc7e1`,
 | Schematic review | Every sheet reviewed (2026-11-03 to 2026-11-21), signed off by the human owner 2026-11-21 | [Review record](hardware/AO-Horizon/documents/verification/AO-HORIZON_SCH_REVIEW_RECORD_EN.md) |
 | Pin allocation | Signed off by the human owner 2026-11-21: `ALLOCATED`, not `VERIFIED` | [Pin allocation](hardware/AO-Horizon/documents/design/AO-HORIZON_PIN_ALLOCATION_EN.md) section 6 |
 | BOM / footprints | BOM rev-A matches the schematic (245 references, 0 field differences); every part carries the human `STATUS` check | [Schematic state](hardware/AO-Horizon/documents/design/schematic-state.md), P3-007 |
-| Prototype test | `NOT_VERIFIED` | Bench tasks P4-012 to P4-015 open |
+| Prototype test | Bring-up passed (human owner, 2026-12-18); no measurements recorded, so values stay `NOT_VERIFIED` | Gate P4 in the [checklist](hardware/AO-Horizon/documents/design/AO-HORIZON_EXECUTION_CHECKLIST_EN.md) rev 0.97 |
 
 ## Open Items
 
-All open items are in section 8.2 of the [specification](hardware/AO-Horizon/documents/design/AO-HORIZON_SPEC_EN.md). The main ones:
-
-- ESC (Tekko32 with AM32): stop on the F100 failsafe pulse, PWM rate, pinout, BEC and PWM level (OPEN-017)
-- RC IN: FS-iA6B PPM level, RC-loss behavior and receiver lead (OPEN-034, P4-016)
-- Bench checks: reset paths (OPEN-026, P4-002) and sensor power-up order (OPEN-011, P4-015)
-- Firmware: HSE bypass on both MCUs (OPEN-028, P2-005)
+None. The last five closed on 2026-12-18 (specification rev 1.10, section 8.2): two by bring-up, three handed over to the software and flight team (ESC failsafe stop, HSE bypass firmware, FS-iA6B and RC loss). The deferred tasks are listed in the [checklist](hardware/AO-Horizon/documents/design/AO-HORIZON_EXECUTION_CHECKLIST_EN.md).
 
 ## How we work
 

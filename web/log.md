@@ -596,3 +596,24 @@ One entry per change: what changed, why, and which files were edited.
   - `HANDOFF.md`: Showcase note.
   - Checks: `npm run build` passes; headless screenshots at 1440 px dark and
     light and 390 px dark, no page errors, no side scroll.
+
+## 2026-12-18 T1: assembled board photo on the Showcase
+
+- What: the dashed "Photos and tests" placeholder card is now "Assembled
+  board", a photo of the Rev A board, top side, with a "Full size" link. The
+  page intro no longer says photos come later.
+- Why: the engineer reported the boards assembled and bring-up passed
+  (2026-12-18) and added the photo.
+- Files:
+  - `public/images/Photo_AO-Horizon_RevA_top.jpg` (the engineer's 2160 px
+    photo; the only copy in the repo) and `.webp` (1200 px,
+    quality 85, 308 kB).
+  - `src/features/showcase/index.tsx`: `Photo` replaces the `planned` card.
+  - `tests/ui.ts`: `showcaseImages` checks that the top render and the photo
+    load on the Showcase, both themes. With gate P4 closed (spec 1.10) no task
+    is OPEN and no gate has blockers, so the checklist contrast check reads
+    DEFERRED when no task is OPEN, and the fixed "OPEN-011 under P4" point
+    is now "no blockers once every gate is DONE".
+  - `README.md`, `HANDOFF.md`: Showcase notes.
+  - Checks: `npm run build` and `npm run lint` (0 errors, 6 warnings) pass;
+    `npm run test:ui` result in the commit message.

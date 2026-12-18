@@ -4,6 +4,12 @@ Notable changes to this hardware project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Specification rev 1.10 (2026-12-18): OPEN-011, OPEN-017, OPEN-026, OPEN-028, OPEN-034, gate P4; see the change-note. Rev A boards assembled, bring-up passed, project closed (human owner); checklist rev 0.97.
+- README: project-complete status and a photo of the assembled Rev A board (`web/public/images/Photo_AO-Horizon_RevA_top.jpg`).
+- Website Showcase: the photo placeholder is now the assembled board photo.
+
 ## [Rev A] - 2026-12-05
 
 ### Added

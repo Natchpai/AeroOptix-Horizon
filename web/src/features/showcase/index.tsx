@@ -28,14 +28,12 @@ const renders = [
 const renderFile = (id: string) => `images/Render_AO-Horizon_RevA_${id}`
 const renderSize = 1200
 
-const planned = [
-  {
-    title: 'Photos and tests',
-    text: 'Bring-up photos and bench results, after boards are built.',
-    icon: Camera,
-    color: 'var(--bus-i2c)',
-  },
-]
+/**
+ * Photo of the assembled Rev A board, top side (engineer, 2026-12-18). The
+ * WebP is a 1200 px copy of the 2160 px JPG that "Full size" opens.
+ */
+const photoFile = 'images/Photo_AO-Horizon_RevA_top'
+const photoSize = { width: 1200, height: 1216 }
 
 const model = meta.boardModel
 
@@ -101,35 +99,13 @@ export function Showcase() {
         <div>
           <h1 className='text-2xl font-bold tracking-tight'>Showcase</h1>
           <p className='text-muted-foreground'>
-            The board as it stands in KiCad. Photos follow once boards are
-            built.
+            The board in KiCad, and the assembled Rev A board.
           </p>
         </div>
         {model ? <BoardViewer /> : <NoModel />}
         <div className='grid gap-4 md:grid-cols-2'>
           <Renders />
-          {planned.map((p) => (
-            <Card key={p.title} className='border-dashed'>
-              <CardHeader>
-                <span
-                  className='mb-2 flex size-10 items-center justify-center rounded-lg'
-                  style={{
-                    color: p.color,
-                    background: `color-mix(in oklab, ${p.color} 15%, transparent)`,
-                  }}
-                >
-                  <p.icon className='size-5' />
-                </span>
-                <CardTitle>{p.title}</CardTitle>
-                <CardDescription>{p.text}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <span className='text-xs font-medium text-muted-foreground'>
-                  Coming later
-                </span>
-              </CardContent>
-            </Card>
-          ))}
+          <Photo />
         </div>
       </Main>
     </>
@@ -289,6 +265,43 @@ function Renders() {
           loading='lazy'
           alt={`AeroOptix-Horizon flight controller PCB, ${r.side}, KiCad 3D render`}
           className='h-auto w-full'
+        />
+      </CardContent>
+    </Card>
+  )
+}
+
+function Photo() {
+  const file = `${import.meta.env.BASE_URL}${photoFile}`
+  return (
+    <Card className='gap-3 overflow-hidden'>
+      <CardHeader className='flex flex-row flex-wrap items-start justify-between gap-2'>
+        <div className='space-y-1'>
+          <CardTitle className='flex items-center gap-2 text-base'>
+            <Camera className='size-4 text-primary' /> Assembled board
+          </CardTitle>
+          <CardDescription>
+            Board {meta.boardRevision}, top side, after assembly. Bring-up
+            passed.
+          </CardDescription>
+        </div>
+        <a
+          href={`${file}.jpg`}
+          target='_blank'
+          rel='noreferrer'
+          className='inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs hover:border-primary/60 hover:text-primary'
+        >
+          <Download className='size-3.5' /> Full size
+        </a>
+      </CardHeader>
+      <CardContent className='px-6'>
+        <img
+          src={`${file}.webp`}
+          width={photoSize.width}
+          height={photoSize.height}
+          loading='lazy'
+          alt='AeroOptix-Horizon flight controller, assembled Rev A board, top side, photo'
+          className='h-auto w-full rounded-md'
         />
       </CardContent>
     </Card>
